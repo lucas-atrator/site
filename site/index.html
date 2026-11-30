@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atrator · Complexidade encontra direção</title>
+<meta name="description" content="Seu WhatsApp atende, agenda, lembra e cobra por você. Automação com IA e software sob medida para pequenas empresas. Pronto em 7 dias, com gente de verdade cuidando.">
+<meta property="og:title" content="Atrator · Complexidade encontra direção">
+<meta property="og:description" content="Seu WhatsApp atende, agenda, lembra e cobra por você.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vacuo:#0B0C0E;--grafite:#1A1C20;--card:#121418;--linha:#24272D;
+  --nevoa:#8A8F98;--luz:#F2F3EE;--sinal:#BEF264;--sinal-esc:#3F6212;
+  --r:16px;--max:1180px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--vacuo);color:var(--luz);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--nevoa)}
+.mono b{color:var(--sinal);font-weight:500}
+.mut{color:var(--nevoa)}
+::selection{background:var(--sinal);color:var(--vacuo)}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid transparent;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
+.btn svg{width:18px;height:18px}
+.btn-sinal{background:var(--sinal);color:var(--vacuo)}
+.btn-sinal:hover{transform:translateY(-2px)}
+.btn-linha{border-color:var(--linha);color:var(--luz)}
+.btn-linha:hover{border-color:var(--luz)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,12,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linha)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px Sora,Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.logo img{width:34px;height:34px}
+.logo span em{font-style:normal;color:var(--nevoa);font-weight:500}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{font-size:14px;color:var(--nevoa);transition:color .2s}
+.nav ul a:hover{color:var(--luz)}
+.nav .btn{height:42px;padding:0 18px;font-size:14px}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 80px;overflow:hidden}
+#lorenz{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-txt{max-width:640px}
+.hero h1{font-size:clamp(42px,7.4vw,92px);margin:22px 0 26px}
+.hero h1 em{font-style:normal;color:var(--sinal)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#C4C7CC;max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.hero-meta{display:flex;gap:28px;margin-top:56px;flex-wrap:wrap}
+.hero-meta div{border-left:1px solid var(--linha);padding-left:14px}
+.hero-meta b{display:block;font:600 22px Sora,Inter,system-ui,sans-serif}
+.hero-meta span{font-size:13px;color:var(--nevoa)}
+.scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2}
+.scroll-hint i{display:block;width:1px;height:44px;background:linear-gradient(var(--nevoa),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-fade{position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--vacuo));z-index:1;pointer-events:none}
+@media(max-width:860px){#lorenz{opacity:.55}}
+
+/* ---------- faixa ---------- */
+.faixa{border-block:1px solid var(--linha);overflow:hidden;padding:18px 0;background:var(--vacuo)}
+.faixa .trilho{display:flex;gap:48px;width:max-content;animation:rola 38s linear infinite}
+.faixa span{font:500 13px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa);display:flex;align-items:center;gap:48px;white-space:nowrap}
+.faixa span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--sinal)}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* ---------- seções ---------- */
+section{padding:120px 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(32px,4.6vw,56px);margin-top:16px}
+.sec-head p{font-size:18px;color:var(--nevoa);margin-top:18px;max-width:600px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ---------- dor ---------- */
+.dores{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dor{border:1px solid var(--linha);border-radius:var(--r);padding:26px;background:var(--card);min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.dor .hora{font:500 13px 'JetBrains Mono',ui-monospace,monospace;color:var(--nevoa)}
+.dor p{font:500 19px/1.35 Sora,Inter,system-ui,sans-serif;letter-spacing:-.01em}
+@media(max-width:960px){.dores{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.dores{grid-template-columns:1fr}}
+
+/* ---------- carro-chefe ---------- */
+.selo-api{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 12px;border:1px solid var(--linha);border-radius:99px;font:500 11px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa)}
+.selo-api i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--sinal)}
+.produto{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.abas{display:grid;gap:10px}
+.aba{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:20px 22px;border:1px solid var(--linha);border-radius:var(--r);background:transparent;color:var(--luz);text-align:left;cursor:pointer;font:inherit;transition:border-color .3s,background .3s}
+.aba:hover{border-color:#3a3e46}
+.aba.ativa{border-color:var(--sinal);background:var(--card)}
+.aba .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--linha);display:grid;place-items:center}
+.aba.ativa .ic{border-color:var(--sinal)}
+.aba .ic svg{width:22px;height:22px;stroke:var(--luz);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.aba.ativa .ic svg{stroke:var(--sinal)}
+.aba b{font:600 18px Sora,Inter,system-ui,sans-serif;display:block}
+.aba span{font-size:14px;color:var(--nevoa)}
+.aba .barra{grid-column:1/-1;height:2px;background:var(--linha);border-radius:2px;overflow:hidden;display:none}
+.aba.ativa .barra{display:block}
+.aba .barra i{display:block;height:100%;width:0;background:var(--sinal)}
+
+.celular{width:min(360px,100%);margin:0 auto;border:1px solid var(--linha);border-radius:38px;padding:12px;background:#08090B;position:relative}
+.tela{border-radius:28px;overflow:hidden;background:var(--grafite);height:600px;display:flex;flex-direction:column}
+.tela-top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--linha);background:var(--card)}
+.tela-top .av{width:38px;height:38px;border-radius:50%;background:var(--vacuo);display:grid;place-items:center;border:1px solid var(--linha)}
+.tela-top .av img{width:24px;height:24px}
+.tela-top b{font-size:15px;display:block}
+.tela-top small{font-size:12px;color:var(--sinal)}
+.msgs{flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;animation:entra .4s var(--ease) both}
+.msg.c{align-self:flex-end;background:#2A2E35;border-bottom-right-radius:5px}
+.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--linha);border-bottom-left-radius:5px}
+.msg.a.card-msg{border-color:var(--sinal)}
+.msg .hr{display:block;font:500 10px 'JetBrains Mono',ui-monospace,monospace;color:var(--nevoa);margin-top:4px;text-align:right}
+.msg .pix{display:flex;justify-content:space-between;gap:16px;margin-top:8px;padding:10px;border-radius:10px;background:var(--vacuo);font:500 12px 'JetBrains Mono',ui-monospace,monospace}
+.msg .pix b{color:var(--sinal)}
+.digitando{align-self:flex-start;display:flex;gap:4px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--linha)}
+.digitando i{width:6px;height:6px;border-radius:50%;background:var(--nevoa);animation:pula 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pula{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes entra{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.tela-bot{padding:12px 14px;border-top:1px solid var(--linha);display:flex;gap:10px;align-items:center}
+.tela-bot div{flex:1;height:38px;border-radius:99px;background:var(--card);border:1px solid var(--linha);font-size:13px;color:var(--nevoa);display:flex;align-items:center;padding:0 14px}
+.tela-bot i{width:38px;height:38px;border-radius:50%;background:var(--sinal);display:block}
+.exemplo{font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa);text-align:center;margin-top:14px}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px}
+.extra{border-top:1px solid var(--linha);padding-top:20px}
+.extra b{font:600 17px Sora,Inter,system-ui,sans-serif;display:block;margin-bottom:6px}
+.extra p{font-size:15px;color:var(--nevoa)}
+@media(max-width:960px){.produto{grid-template-columns:1fr;gap:48px}.extras{grid-template-columns:1fr}}
+
+/* ---------- antes x depois ---------- */
+.versus{border:1px solid var(--linha);border-radius:24px;overflow:hidden;background:var(--card)}
+.versus-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+.chave{display:flex;background:var(--vacuo);border:1px solid var(--linha);border-radius:99px;padding:4px;position:relative}
+.chave button{position:relative;z-index:1;border:0;background:none;color:var(--nevoa);font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:99px;cursor:pointer;transition:color .3s}
+.chave button.on{color:var(--vacuo)}
+.chave .pilula{position:absolute;top:4px;bottom:4px;border-radius:99px;background:var(--luz);transition:all .45s var(--ease)}
+.chave.depois .pilula{background:var(--sinal)}
+.linhas{display:grid}
+.linha-v{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 28px;border-bottom:1px solid var(--linha);align-items:center}
+.linha-v:last-child{border-bottom:0}
+.linha-v .k{font:500 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa)}
+.linha-v .v{font:500 18px/1.4 Sora,Inter,system-ui,sans-serif;letter-spacing:-.01em;transition:opacity .25s,transform .35s var(--ease)}
+.linha-v .v.troca{opacity:0;transform:translateX(-10px)}
+.versus.depois .linha-v .v{color:var(--luz)}
+.versus:not(.depois) .linha-v .v{color:#B9BCC2;text-decoration:line-through;text-decoration-color:rgba(239,107,98,.55);text-decoration-thickness:1.5px}
+@media(max-width:640px){.linha-v{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- serviços ---------- */
+.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.serv{position:relative;border:1px solid var(--linha);border-radius:20px;padding:32px;background:var(--card);overflow:hidden;min-height:320px;display:flex;flex-direction:column}
+.serv::before,.plano::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(300px circle at var(--x,50%) var(--y,0%),rgba(190,242,100,.55),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.serv:hover::before,.plano:hover::before{opacity:1}
+.serv .num{font:500 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--nevoa)}
+.serv svg.ic{width:36px;height:36px;stroke:var(--sinal);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:40px 0 24px}
+.serv h3{font-size:26px}
+.serv p{color:var(--nevoa);margin-top:12px;font-size:15px}
+.serv ul{list-style:none;padding:0;margin:auto 0 0;padding-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.serv li{font-size:13px;border:1px solid var(--linha);border-radius:99px;padding:5px 12px;color:#C4C7CC}
+.serv.destaque{border-color:#3a3e46}
+.serv.destaque .selo{position:absolute;top:28px;right:28px;font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--vacuo);background:var(--sinal);border-radius:6px;padding:4px 8px}
+@media(max-width:960px){.servicos{grid-template-columns:1fr}}
+
+/* ---------- como funciona ---------- */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.passos::before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:var(--linha)}
+.passos .prog{position:absolute;top:22px;left:0;height:1px;background:var(--sinal);width:0;transition:width 1.6s var(--ease)}
+.passo{position:relative;padding-right:24px}
+.passo .pt{width:45px;height:45px;border-radius:50%;border:1px solid var(--linha);background:var(--vacuo);display:grid;place-items:center;font:500 13px 'JetBrains Mono',ui-monospace,monospace;color:var(--nevoa);transition:border-color .5s,color .5s}
+.passo.on .pt{border-color:var(--sinal);color:var(--sinal)}
+.passo h3{font-size:21px;margin:28px 0 10px}
+.passo p{font-size:15px;color:var(--nevoa)}
+@media(max-width:860px){.passos{grid-template-columns:1fr;gap:36px}.passos::before,.passos .prog{display:none}}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:80px}
+.numero{border:1px solid var(--linha);border-radius:20px;padding:30px;background:var(--card)}
+.numero b{font:600 clamp(56px,7vw,88px)/1 Sora,Inter,system-ui,sans-serif;letter-spacing:-.04em;color:var(--sinal);display:block}
+.numero span{display:block;margin-top:14px;color:var(--nevoa);font-size:15px}
+@media(max-width:760px){.numeros{grid-template-columns:1fr}}
+
+/* ---------- planos ---------- */
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.plano{position:relative;border:1px solid var(--linha);border-radius:20px;padding:32px;background:var(--card);display:flex;flex-direction:column}
+.plano.destaque{border-color:var(--sinal)}
+.plano .selo{position:absolute;top:-11px;left:32px;font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--vacuo);background:var(--sinal);border-radius:6px;padding:4px 8px}
+.plano h3{font-size:26px}
+.plano .para{color:var(--nevoa);font-size:15px;margin-top:8px}
+.plano .preco{margin:28px 0 24px;padding-bottom:24px;border-bottom:1px solid var(--linha);min-height:92px;display:flex;flex-direction:column;justify-content:flex-end}
+.plano .preco small{font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa);margin-bottom:6px}
+.plano .preco b{font:600 clamp(32px,3.4vw,42px)/1 Sora,Inter,system-ui,sans-serif;letter-spacing:-.03em}
+.plano ul{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:12px}
+.plano li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:15px;color:#C4C7CC;align-items:start}
+.plano li svg{width:18px;height:18px;margin-top:3px;stroke:var(--sinal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.plano li.base{display:block;color:var(--luz);font-weight:500}
+.plano .btn{margin-top:auto;justify-content:center;width:100%}
+.planos-nota{margin-top:28px;text-align:center;font-size:13px;color:var(--nevoa)}
+@media(max-width:960px){.planos{grid-template-columns:1fr}.plano .preco{min-height:0}}
+
+/* ---------- por que atrator ---------- */
+.nome{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.palco{position:relative;aspect-ratio:1;border:1px solid var(--linha);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#121418,var(--vacuo) 70%)}
+#orbita{width:100%;height:100%}
+.palco .chave{position:absolute;left:50%;bottom:20px;transform:translateX(-50%)}
+.palco .legenda{position:absolute;top:20px;left:22px}
+.nome h2{font-size:clamp(32px,4.4vw,54px);margin:16px 0 24px}
+.nome .txt p{font-size:18px;color:#C4C7CC;margin-bottom:18px}
+.nome .txt p.mut{color:var(--nevoa);font-size:16px}
+.citacao{margin-top:30px;padding:22px 24px;border-left:2px solid var(--sinal);background:var(--card);border-radius:0 14px 14px 0;font:500 20px/1.4 Sora,Inter,system-ui,sans-serif}
+@media(max-width:960px){.nome{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font:500 20px Sora,Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:28px;height:28px;border:1px solid var(--linha);border-radius:50%;position:relative;transition:transform .35s var(--ease),border-color .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--luz);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);border-color:var(--sinal)}
+.faq details p{padding:0 48px 26px 0;color:var(--nevoa);font-size:16px}
+@media(max-width:860px){.faq{grid-template-columns:1fr;gap:24px}}
+
+/* ---------- cta ---------- */
+.final{padding:140px 0;text-align:center;overflow:hidden}
+.final h2{font-size:clamp(40px,7vw,96px);max-width:900px;margin:22px auto 26px}
+.final h2 em{font-style:normal;color:var(--sinal)}
+.final p{color:var(--nevoa);font-size:18px;max-width:520px;margin:0 auto 40px}
+.final .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#estrelas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+
+/* ---------- rodapé ---------- */
+footer{border-top:1px solid var(--linha);padding:56px 0 40px}
+.rod{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.rod h4{font:500 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--nevoa);margin:0 0 16px}
+.rod a,.rod p{display:block;font-size:15px;color:#C4C7CC;margin-bottom:8px}
+.rod a:hover{color:var(--sinal)}
+.rod .tag{font:500 13px 'JetBrains Mono',ui-monospace,monospace;color:var(--nevoa);margin-top:16px}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--linha);font-size:13px;color:var(--nevoa)}
+@media(max-width:860px){.rod{grid-template-columns:1fr 1fr}}
+
+/* ---------- whatsapp flutuante ---------- */
+.zap{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--sinal);display:grid;place-items:center;transition:transform .25s var(--ease)}
+.zap:hover{transform:scale(1.07)}
+.zap svg{width:26px;height:26px;stroke:var(--vacuo);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- seções cinematográficas (rolagem) ---------- */
+.cine{position:relative;height:520vh;padding:0;z-index:2;background:var(--vacuo)}
+.cine-palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cine canvas{position:absolute;inset:0;width:100%;height:100%}
+.cena{position:absolute;z-index:2;left:max(24px,calc((100vw - 1180px)/2 + 24px));top:50%;max-width:560px;opacity:0;transform:translateY(-50%);pointer-events:none;will-change:opacity}
+.cena.on{pointer-events:auto}
+.cena h1{font-size:clamp(40px,6.6vw,88px);margin:20px 0 22px}
+.cena h2{font-size:clamp(32px,4.4vw,58px);margin-top:18px}
+.cena em{font-style:normal;color:var(--sinal)}
+.cena .lead{font-size:clamp(17px,1.5vw,20px);color:#C4C7CC;max-width:480px;margin-top:20px}
+.cena h1 + .lead{margin-top:0}
+.cena .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.linhas3{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.linhas3 li{opacity:.38;transition:opacity .5s,border-color .5s}
+.linhas3 li.ativo,.cena:not(.foco) .linhas3 li{opacity:1}
+.linhas3 li.ativo{border-top-color:var(--sinal)}
+.linhas3 small{display:block;max-height:0;overflow:hidden;opacity:0;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sinal);transition:max-height .5s,opacity .5s,margin .5s}
+.linhas3 li.ativo small{max-height:40px;opacity:1;margin-top:8px}
+.linhas3 .tag{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--vacuo);background:var(--sinal);border-radius:5px;padding:3px 6px;margin-left:8px;vertical-align:3px}
+.crencas{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.crencas li{display:flex;gap:12px;align-items:baseline;color:var(--luz);font-size:16px}
+.crencas i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--sinal);transform:translateY(-2px)}
+.linhas3 li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding-top:18px;border-top:1px solid var(--linha);color:var(--nevoa);font-size:15px}
+.linhas3 li b{font:500 12px 'JetBrains Mono',monospace;color:var(--sinal);padding-top:4px}
+.linhas3 strong{display:block;color:var(--luz);font:600 19px Sora,Inter,sans-serif;margin-bottom:4px}
+.nums3{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.nums3 div{border-left:1px solid var(--linha);padding-left:14px}
+.nums3 b{display:block;font:600 34px/1 Sora,Inter,sans-serif;color:var(--sinal);letter-spacing:-.03em}
+.nums3 span{display:block;font-size:13px;color:var(--nevoa);margin-top:6px;max-width:120px}
+.cine-ui{position:absolute;z-index:2;left:max(24px,calc((100vw - 1180px)/2 + 24px));right:max(24px,calc((100vw - 1180px)/2 + 24px));bottom:32px;display:flex;align-items:center;gap:18px}
+.cine-barra{flex:1;max-width:220px;height:1px;background:var(--linha)}
+.cine-barra i{display:block;height:100%;width:0;background:var(--sinal)}
+.cine-dica{margin-left:auto}
+@media(max-width:760px){
+  .cine{height:460vh}
+  .cena{top:auto;bottom:80px;left:20px;right:20px;transform:none}
+  .cena h2{font-size:29px}
+  .cena h1{font-size:44px;margin:14px 0 14px}
+  .cena .lead{font-size:15px;margin-top:12px}
+  .cena .ctas{margin-top:18px}
+  .cena .mono{font-size:11px}
+  .linhas3{margin-top:14px;gap:8px}
+  #sobre .cena:nth-of-type(3) .lead{display:none}
+  .crencas{margin-top:14px;gap:8px}
+  .crencas li{font-size:14px}
+  .linhas3 li{padding-top:10px;font-size:13px;grid-template-columns:30px 1fr}
+  .linhas3 strong{font-size:16px}
+  .nums3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .nums3 b{font-size:26px}
+  .nums3 span{font-size:11px;max-width:none}
+  .cine-ui{left:20px;right:20px;bottom:24px}
+  .cine-dica{display:none}
+  .cine-palco::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,var(--vacuo) 55%);z-index:1;pointer-events:none}
+  #cine .cena:nth-of-type(4) .mono{display:none}
+}
+@media(max-width:760px) and (max-height:740px){#sobre .cena:nth-of-type(4) .nums3{display:none}}
+@media(prefers-reduced-motion:reduce){.cine{height:auto}.cine-palco{position:relative}.cine-ui{display:none}}
+
+/* ---------- céu do site, progresso e mapa ---------- */
+#ceu{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+#progresso{position:fixed;left:0;right:0;top:0;height:2px;background:var(--sinal);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+#mapa{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .4s}
+#mapa.vis{opacity:1;pointer-events:auto}
+#mapa a{display:flex;align-items:center;justify-content:flex-end;gap:10px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--nevoa)}
+#mapa a span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s}
+#mapa a i{width:6px;height:6px;border-radius:50%;border:1px solid var(--nevoa);transition:all .3s}
+#mapa a:hover span,#mapa a.on span{opacity:1;transform:none}
+#mapa a.on{color:var(--luz)}
+#mapa a.on i{background:var(--sinal);border-color:var(--sinal);box-shadow:0 0 0 4px rgba(190,242,100,.12)}
+@media(max-width:1180px){#mapa{display:none}}
+
+/* ---------- títulos palavra por palavra ---------- */
+.palavra{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.palavra>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*45ms)}
+.reveal.on .palavra>span{transform:none}
+@media(prefers-reduced-motion:reduce){.palavra>span{transform:none}}
+
+/* ---------- Atrator.IA na prática: etapas seguem a rolagem (desktop) ---------- */
+@media(min-width:961px){
+  .pin{height:260vh}
+  .pin .produto{position:sticky;top:max(96px,calc(50vh - 340px))}
+}
+.pin-dica{display:none}
+@media(min-width:961px){.pin-dica{display:block;margin-top:18px}}
+</style>
+</head>
+<body>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<div id="progresso" aria-hidden="true"></div>
+<nav id="mapa" aria-label="Seções da página">
+  <a href="#sobre"><span>Sobre a gente</span><i></i></a>
+  <a href="#cine"><span>Atrator.IA</span><i></i></a>
+  <a href="#whatsapp"><span>Na prática</span><i></i></a>
+  <a href="#servicos"><span>Soluções</span><i></i></a>
+  <a href="#como"><span>Como funciona</span><i></i></a>
+  <a href="#planos"><span>Planos</span><i></i></a>
+  <a href="#nome"><span>O nome</span><i></i></a>
+  <a href="#faq"><span>Dúvidas</span><i></i></a>
+</nav>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="logo" aria-label="Atrator, início"><img src="assets/simbolo.svg" alt=""><span>atrator<em>.tech</em></span></a>
+    <nav><ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#cine">Atrator.IA</a></li>
+      <li><a href="#servicos">Soluções</a></li>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul></nav>
+    <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atrator." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ABERTURA CINEMATOGRÁFICA: sobre a gente (estrelas → puxão → 3 órbitas) -->
+<section class="cine" id="sobre" data-nomes="atrator,quem somos,o que fazemos,como trabalhamos">
+  <div class="cine-palco">
+    <canvas aria-hidden="true"></canvas>
+
+    <div class="cena">
+      <div class="mono">// sobre a Atrator</div>
+      <h1>Complexidade<br><em>encontra direção.</em></h1>
+      <p class="lead">A gente transforma a bagunça do dia a dia da sua empresa em um sistema que funciona sozinho.</p>
+    </div>
+    <div class="cena">
+      <div class="mono">// quem somos</div>
+      <h2>Somos a Atrator. A força que <em>põe ordem no caos.</em></h2>
+      <p class="lead">Fazemos automação com IA e software sob medida para quem toca uma pequena empresa, decide tudo sozinho e não tem tempo para aprender tecnologia.</p>
+      <ul class="crencas">
+        <li><i></i>A tecnologia trabalha por você, não o contrário.</li>
+        <li><i></i>Gente de verdade do outro lado, sempre.</li>
+        <li><i></i>Nada de sistema novo para aprender.</li>
+      </ul>
+    </div>
+    <div class="cena">
+      <div class="mono">// o que a gente faz</div>
+      <h2>Três jeitos de <em>organizar</em> sua empresa.</h2>
+      <p class="lead">Você começa pelo que mais dói. A gente cuida do resto.</p>
+      <ul class="linhas3">
+        <li><b>01</b><span><strong>Automação e IA <em class="tag">carro-chefe</em></strong>A Atrator.IA atende, agenda, lembra e cobra pelo seu WhatsApp, 24 horas.<small>Atendimento · Agenda · Lembretes · Pix</small></span></li>
+        <li><b>02</b><span><strong>Sistemas sob medida</strong>Quando planilha e caderno não dão mais conta, a gente cria o sistema do seu jeito.<small>Painéis · Cadastros · Controle interno</small></span></li>
+        <li><b>03</b><span><strong>Web</strong>Sites e páginas que levam o visitante direto para uma conversa com você.<small>Sites · Landing pages · Biolinks</small></span></li>
+      </ul>
+    </div>
+    <div class="cena">
+      <div class="mono">// como a gente trabalha</div>
+      <h2>A gente <em>monta e cuida.</em></h2>
+      <p class="lead">Rápido, com gente de verdade e sem sistema novo para você aprender.</p>
+      <div class="nums3">
+        <div><b>7</b><span>dias para ficar pronto</span></div>
+        <div><b>30</b><span>dias de garantia de correção</span></div>
+        <div><b>2</b><span>ajustes por mês incluídos</span></div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Atrator." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
+          Falar com a gente
+        </a>
+        <a class="btn btn-linha" href="#cine">Conhecer a Atrator.IA ↓</a>
+      </div>
+    </div>
+
+    <div class="cine-ui" aria-hidden="true">
+      <span class="mono cine-etapa"></span>
+      <span class="cine-barra"><i></i></span>
+      <span class="mono cine-dica">role para conhecer ↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA -->
+<div class="faixa" aria-hidden="true"><div class="trilho">
+  <span>Atende</span><span>Agenda</span><span>Lembra</span><span>Cobra</span><span>Sistemas sob medida</span><span>Sites</span><span>Automação</span><span>Gente de verdade cuidando</span>
+  <span>Atende</span><span>Agenda</span><span>Lembra</span><span>Cobra</span><span>Sistemas sob medida</span><span>Sites</span><span>Automação</span><span>Gente de verdade cuidando</span>
+</div></div>
+
+<!-- PRODUTO CINEMATOGRÁFICO: caos → puxão → órbita → logo (Atrator.IA) -->
+<section class="cine" id="cine" data-nomes="caos,o puxão,órbita,atrator.ia">
+  <div class="cine-palco">
+    <canvas aria-hidden="true"></canvas>
+
+    <div class="cena">
+      <div class="mono">// 22:47 <b>·</b> o seu dia hoje</div>
+      <h2>Mensagem sem resposta.<br>Agenda no caderno.<br><em>Cobrança na memória.</em></h2>
+    </div>
+    <div class="cena">
+      <div class="mono">// o puxão</div>
+      <h2>A gente puxa tudo para <em>um lugar só.</em></h2>
+    </div>
+    <div class="cena">
+      <div class="mono">// a órbita</div>
+      <h2>Seu WhatsApp atende, agenda, lembra e <em>cobra por você.</em></h2>
+    </div>
+    <div class="cena">
+      <div class="mono">// nosso carro-chefe</div>
+      <h2>Atrator.IA: seu atendente com IA <em>no WhatsApp.</em></h2>
+      <p class="lead">No mesmo número que você já usa, pela API oficial da Meta. Pronto em 7 dias.</p>
+      <div class="ctas">
+        <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20ver%20a%20Atrator.IA%20funcionando." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
+          Quero ver funcionando
+        </a>
+        <a class="btn btn-linha" href="#whatsapp">Ver na prática ↓</a>
+      </div>
+    </div>
+
+    <div class="cine-ui" aria-hidden="true">
+      <span class="mono cine-etapa"></span>
+      <span class="cine-barra"><i></i></span>
+      <span class="mono cine-dica">role para organizar ↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- DOR -->
+<section id="dor">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono reveal">01 <b>·</b> O dia a dia</div>
+      <h2 class="reveal d1">Você faz tudo sozinho. O WhatsApp não espera.</h2>
+      <p class="reveal d2">Cada mensagem sem resposta é um cliente que foi para o concorrente. E ninguém percebe até o fim do mês.</p>
+    </div>
+    <div class="dores">
+      <div class="dor reveal"><span class="hora">22:47</span><p>"Vocês têm horário amanhã?" ficou sem resposta até de manhã.</p></div>
+      <div class="dor reveal d1"><span class="hora">09:00</span><p>A cliente das 9h faltou. Ninguém lembrou ela ontem.</p></div>
+      <div class="dor reveal d2"><span class="hora">fim do mês</span><p>Três clientes ainda não pagaram e você nem sabe quais.</p></div>
+      <div class="dor reveal d3"><span class="hora">sempre</span><p>A agenda está no caderno, no celular e na sua cabeça.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARRO-CHEFE -->
+<section id="whatsapp" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono reveal">02 <b>·</b> Nosso carro-chefe</div>
+      <h2 class="reveal d1">A Atrator.IA na prática.</h2>
+      <span class="selo-api reveal d1"><i></i>API oficial da Meta · WhatsApp Business Platform</span>
+      <p class="reveal d2">Não dorme e conversa com seus clientes como gente, no mesmo número que você já usa. Veja cada etapa funcionando.</p>
+    </div>
+    <div class="pin" id="pin">
+    <div class="produto">
+      <div class="abas reveal" role="tablist">
+        <button class="aba ativa" data-cena="atende" role="tab">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg></span>
+          <span><b>Atende</b><span>Responde preço, endereço e dúvidas na hora, até de madrugada.</span></span>
+          <span class="barra"><i></i></span>
+        </button>
+        <button class="aba" data-cena="agenda" role="tab">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <span><b>Agenda</b><span>Mostra os horários livres e marca sozinho, sem conflito.</span></span>
+          <span class="barra"><i></i></span>
+        </button>
+        <button class="aba" data-cena="lembra" role="tab">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg></span>
+          <span><b>Lembra</b><span>Confirma no dia anterior. Menos falta, mais faturamento.</span></span>
+          <span class="barra"><i></i></span>
+        </button>
+        <button class="aba" data-cena="cobra" role="tab">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20"/></svg></span>
+          <span><b>Cobra</b><span>Manda o Pix ou link de pagamento na própria conversa.</span></span>
+          <span class="barra"><i></i></span>
+        </button>
+      </div>
+      <div class="reveal d2">
+        <div class="celular">
+          <div class="tela">
+            <div class="tela-top">
+              <div class="av"><img src="assets/simbolo.svg" alt=""></div>
+              <div><b>Studio Aurora</b><small id="status">online</small></div>
+            </div>
+            <div class="msgs" id="msgs" aria-live="polite"></div>
+            <div class="tela-bot"><div>Mensagem</div><i></i></div>
+          </div>
+        </div>
+        <div class="exemplo">Exemplo de conversa · negócio fictício</div>
+      </div>
+    </div>
+    </div>
+    <div class="extras">
+      <div class="extra reveal"><b>No seu número de sempre</b><p>Seus clientes não precisam baixar nada. Continua no WhatsApp que você já usa.</p></div>
+      <div class="extra reveal d1"><b>Passa para você quando precisa</b><p>Assunto delicado ou cliente pedindo uma pessoa? A Atrator.IA avisa você na hora.</p></div>
+      <div class="extra reveal d2"><b>Tudo à vista</b><p>Conversas, horários marcados e quem ainda não pagou, num lugar só.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES x DEPOIS -->
+<section id="versus" style="padding-top:40px">
+  <div class="wrap">
+    <div class="versus reveal" id="versusBox">
+      <div class="versus-top">
+        <div><div class="mono">03 <b>·</b> Do caos ao sistema</div><h3 style="font-size:26px;margin-top:10px">Vire a chave e compare.</h3></div>
+        <div class="chave" id="chaveVs"><span class="pilula"></span><button class="on" data-l="antes">Sem Atrator</button><button data-l="depois">Com Atrator</button></div>
+      </div>
+      <div class="linhas" id="linhasVs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono reveal">04 <b>·</b> Soluções</div>
+      <h2 class="reveal d1">Três jeitos de organizar sua empresa.</h2>
+      <p class="reveal d2">Começa pelo que mais dói. Depois a gente cresce junto.</p>
+    </div>
+    <div class="servicos">
+      <article class="serv destaque reveal">
+        <span class="selo">Carro-chefe</span>
+        <span class="num">01</span>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <h3>Automação e IA</h3>
+        <p>Com a Atrator.IA, atendimento, agenda, lembretes e cobrança rodam sozinhos no WhatsApp.</p>
+        <ul><li>Atrator.IA 24h</li><li>Agenda</li><li>Lembretes</li><li>Pix</li></ul>
+      </article>
+      <article class="serv reveal d1">
+        <span class="num">02</span>
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        <h3>Sistemas sob medida</h3>
+        <p>Quando planilha e caderno não dão mais conta, a gente cria o app do seu jeito.</p>
+        <ul><li>Painéis</li><li>Cadastros</li><li>Controle interno</li></ul>
+      </article>
+      <article class="serv reveal d2">
+        <span class="num">03</span>
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <h3>Web</h3>
+        <p>Sites e páginas que levam o visitante direto para uma conversa com você.</p>
+        <ul><li>Sites</li><li>Landing pages</li><li>Biolinks</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono reveal">05 <b>·</b> Como funciona</div>
+      <h2 class="reveal d1">Você conversa com a gente. A gente monta tudo.</h2>
+    </div>
+    <div class="passos" id="passos">
+      <span class="prog" id="prog"></span>
+      <div class="passo"><span class="pt">01</span><h3>Conversa</h3><p>Uma chamada para entender sua rotina, seus serviços e suas dúvidas mais comuns.</p></div>
+      <div class="passo"><span class="pt">02</span><h3>Montagem</h3><p>A gente configura o atendente com o seu jeito de falar, seus preços e sua agenda.</p></div>
+      <div class="passo"><span class="pt">03</span><h3>No ar</h3><p>Em até 7 dias está respondendo seus clientes. Você testa antes de ligar.</p></div>
+      <div class="passo"><span class="pt">04</span><h3>A gente cuida</h3><p>Ajustes todo mês e gente de verdade para falar quando precisar.</p></div>
+    </div>
+    <div class="numeros">
+      <div class="numero reveal"><b data-conta="7">0</b><span>dias para entregar, contados do material completo</span></div>
+      <div class="numero reveal d1"><b data-conta="30">0</b><span>dias de garantia para corrigir qualquer falha</span></div>
+      <div class="numero reveal d2"><b data-conta="2">0</b><span>ajustes por mês incluídos na mensalidade</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono reveal">06 <b>·</b> Planos</div>
+      <h2 class="reveal d1">Escolha o tamanho certo para a sua empresa.</h2>
+      <p class="reveal d2">Todos com a Atrator.IA, montados e cuidados pela gente. Você começa pelo que precisa e cresce quando quiser.</p>
+    </div>
+    <div class="planos">
+      <article class="plano reveal">
+        <h3>Essencial</h3>
+        <p class="para">Para quem atende sozinho</p>
+        <div class="preco"><small>a partir de</small><b>R$ 1.000</b></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atrator.IA atendendo 24h</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Agenda e lembretes</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cobrança por Pix</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 número de WhatsApp</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2 ajustes por mês</li>
+        </ul>
+        <a class="btn btn-linha" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20come%C3%A7ar%20com%20o%20plano%20Essencial%20da%20Atrator.IA." target="_blank" rel="noopener">Começar agora</a>
+      </article>
+      <article class="plano destaque reveal d1">
+        <span class="selo">Mais escolhido</span>
+        <h3>Profissional</h3>
+        <p class="para">Para equipes de 2 a 5 pessoas</p>
+        <div class="preco"><b>Sob consulta</b></div>
+        <ul>
+          <li class="base">Tudo do Essencial, mais:</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vários atendentes no mesmo número</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Painel com todas as conversas</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Funil de vendas</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mensagens de reengajamento</li>
+        </ul>
+        <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20plano%20Profissional%20da%20Atrator.IA." target="_blank" rel="noopener">Falar com a gente</a>
+      </article>
+      <article class="plano reveal d2">
+        <h3>Empresa</h3>
+        <p class="para">Para operações maiores</p>
+        <div class="preco"><b>Sob consulta</b></div>
+        <ul>
+          <li class="base">Tudo do Profissional, mais:</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vários números</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Integração com seus sistemas</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atendimento prioritário</li>
+        </ul>
+        <a class="btn btn-linha" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20plano%20Empresa%20da%20Atrator.IA." target="_blank" rel="noopener">Falar com a gente</a>
+      </article>
+    </div>
+    <p class="planos-nota reveal">Pronto em 7 dias · 30 dias de garantia · Tarifas de conversa cobradas pela Meta à parte.</p>
+  </div>
+</section>
+
+<!-- POR QUE ATRATOR -->
+<section id="nome">
+  <div class="wrap nome">
+    <div class="palco reveal">
+      <span class="mono legenda" id="legOrb">estado: <b>caos</b></span>
+      <canvas id="orbita" aria-label="Pontos soltos que se organizam em uma órbita e depois em uma galáxia"></canvas>
+      <div class="chave" id="chaveOrb"><span class="pilula"></span><button class="on" data-l="caos">Caos</button><button data-l="atrator">Atrator</button><button data-l="galaxia">Galáxia</button></div>
+    </div>
+    <div class="txt">
+      <div class="mono reveal">07 <b>·</b> Por que Atrator</div>
+      <h2 class="reveal d1">Por que a gente se chama Atrator.</h2>
+      <p class="reveal d2">Na matemática, atrator é o ponto para onde um sistema bagunçado tende a se organizar. Comece de qualquer lugar e, com o tempo, tudo encontra o mesmo caminho.</p>
+      <p class="reveal d2">No universo também existe um: o Grande Atrator, uma região cuja gravidade puxa milhares de galáxias, inclusive a nossa Via Láctea. Ninguém consegue ver direito, porque ele fica escondido atrás da faixa da nossa própria galáxia.</p>
+      <p class="reveal d3">É isso que a gente faz: puxa os clientes para o seu negócio e põe ordem no caos do dia a dia.</p>
+      <p class="mut reveal d3">A Atrator nasceu na Paraíba e atende pequenas empresas de todo o Brasil, 100% remoto.</p>
+      <div class="citacao reveal d4">A gente monta e cuida. Rápido, com gente de verdade e sem sistema novo para você aprender.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq">
+    <div class="sec-head" style="margin:0">
+      <div class="mono reveal">08 <b>·</b> Dúvidas</div>
+      <h2 class="reveal d1">O que todo dono pergunta antes.</h2>
+      <p class="reveal d2">Ficou outra dúvida? Chama no WhatsApp e quem responde é uma pessoa.</p>
+    </div>
+    <div class="reveal d1">
+      <details open><summary>Eu não entendo de tecnologia. Vou conseguir usar?<i></i></summary><p>Vai. Não tem sistema novo para aprender: tudo continua no seu WhatsApp. A gente configura, testa com você e explica o básico numa conversa.</p></details>
+      <details><summary>E se der problema?<i></i></summary><p>Você fala com a gente direto, sem central de atendimento. Nos primeiros 30 dias qualquer falha é corrigida sem custo, e depois disso a mensalidade cobre ajustes todo mês.</p></details>
+      <details><summary>Meu cliente prefere falar com gente.<i></i></summary><p>E vai continuar falando. A Atrator.IA resolve o repetitivo (preço, horário, endereço) e passa para você o que precisa de uma pessoa.</p></details>
+      <details><summary>Meu número pode ser bloqueado?<i></i></summary><p>A Atrator.IA usa a API oficial da Meta, o caminho autorizado para empresas automatizarem o WhatsApp. Nada de aplicativo pirata ou gambiarra.</p></details>
+      <details><summary>É caro?<i></i></summary><p>O plano Essencial sai a partir de R$ 1.000. Profissional e Empresa dependem do tamanho da sua operação. Chama no WhatsApp que a gente monta uma proposta para o seu caso.</p></details>
+      <details><summary>Serve para o meu tipo de negócio?<i></i></summary><p>Funciona melhor para quem vive de horário marcado: clínicas, salões, estúdios e profissionais liberais. Se você atende pelo WhatsApp, provavelmente serve.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final" style="position:relative">
+  <canvas id="estrelas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="mono reveal">// próximo passo</div>
+    <h2 class="reveal d1">Uma força que você não vê, mas que <em>põe tudo no lugar.</em></h2>
+    <p class="reveal d2">É isso que a Atrator faz no seu negócio. Pronto em 7 dias, com gente de verdade cuidando. A primeira conversa é sem compromisso.</p>
+    <div class="ctas reveal d3">
+      <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20organizar%20meu%20atendimento%20no%20WhatsApp." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
+        Chamar no WhatsApp
+      </a>
+      <a class="btn btn-linha" href="mailto:contato@atrator.tech">contato@atrator.tech</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div>
+        <a href="#topo" class="logo" style="margin-bottom:14px"><img src="assets/simbolo.svg" alt=""><span>atrator<em>.tech</em></span></a>
+        <p class="mut" style="max-width:300px">Automação com IA e software sob medida que organizam o dia a dia de pequenas empresas.</p>
+        <div class="tag">// complexidade encontra direção</div>
+      </div>
+      <div><h4>Soluções</h4><a href="#whatsapp">Atrator.IA</a><a href="#servicos">Sistemas sob medida</a><a href="#servicos">Sites</a></div>
+      <div><h4>Empresa</h4><a href="#nome">Sobre</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></div>
+      <div><h4>Contato</h4><a href="https://wa.me/5583920037703" target="_blank" rel="noopener">+55 83 92003-7703</a><a href="mailto:contato@atrator.tech">contato@atrator.tech</a><a href="https://instagram.com/atrator.tech" target="_blank" rel="noopener">@atrator.tech</a><p class="mut">Paraíba, Brasil</p></div>
+    </div>
+    <div class="copy"><span>© 2026 Atrator. Todos os direitos reservados.</span><span>Feito na Paraíba.</span></div>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atrator." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg></a>
+
+<script>
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- nav sólida ---------- */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+
+/* ---------- revelar ao rolar ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- CINEMA: motor comum das seções guiadas pela rolagem ---------- */
+const semeado = s => () => { s = (s*16807) % 2147483647; return (s-1)/2147483646; };
+const cl = v => Math.max(0, Math.min(1, v)), suave = v => { v = cl(v); return v*v*(3-2*v); };
+const mix = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+const ROT = -14*Math.PI/180, cR = Math.cos(ROT), sR = Math.sin(ROT);
+const mouse = {x:0, y:0, sx:0, sy:0, px:-9999, py:-9999};
+addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth - .5; mouse.y = e.clientY/innerHeight - .5; mouse.px = e.clientX; mouse.py = e.clientY; }, {passive:true});
+
+function cinema(sec, cena){
+  const cv = sec.querySelector('canvas'), g = cv.getContext('2d');
+  const textos = [...sec.querySelectorAll('.cena')], barra = sec.querySelector('.cine-barra i'), etapa = sec.querySelector('.cine-etapa');
+  const nomes = sec.dataset.nomes.split(','), lim = [0,.22,.47,.72,1];
+  const st = {g, W:0, H:0, mob:false, mx:0, my:0, pronto:false};
+  let alvo = reduz ? 1 : 0, prog = alvo, ativo = true, t0 = performance.now(), ult = t0, nAnt = -1;
+  function tam(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    st.W = cv.clientWidth; st.H = cv.clientHeight; st.mob = st.W < 760;
+    cv.width = st.W*dpr; cv.height = st.H*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+    if (!st.pronto){ cena.init(st); st.pronto = true; }
+    cena.tam(st);
+  }
+  function ler(){ const r = sec.getBoundingClientRect(); alvo = reduz ? 1 : cl(-r.top / (sec.offsetHeight - innerHeight)); }
+  function quadro(agora){
+    if (!ativo) return;
+    requestAnimationFrame(quadro);
+    const tm = (agora - t0)/1000, dt = Math.min(.05, (agora - ult)/1000); ult = agora;
+    prog += (alvo - prog) * (reduz ? 1 : .12);
+    st.mx += (mouse.x - st.mx)*.05; st.my += (mouse.y - st.my)*.05;
+    cena.quadro(st, prog, tm, dt);
+    textos.forEach((el, i) => {
+      const a = lim[i], b = lim[i+1];
+      const entra = i === 0 ? 1 : cl((prog - a + .02)/.06), sai = i === textos.length-1 ? 1 : cl((b - prog)/.05);
+      const op = reduz ? (i === textos.length-1 ? 1 : 0) : Math.min(entra, sai);
+      el.style.opacity = op; el.style.translate = '0 ' + ((1-op)*24) + 'px';
+      el.classList.toggle('on', op > .5);
+    });
+    const n = prog < lim[1] ? 0 : prog < lim[2] ? 1 : prog < lim[3] ? 2 : 3;
+    if (n !== nAnt){ etapa.innerHTML = '0'+(n+1)+'/04 <b>·</b> '+nomes[n]; nAnt = n; }
+    barra.style.width = (prog*100)+'%';
+  }
+  tam(); ler();
+  addEventListener('resize', () => { tam(); ler(); });
+  addEventListener('scroll', ler, {passive:true});
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !ativo){ ativo = true; ult = performance.now(); requestAnimationFrame(quadro); } else if (!v) ativo = false; }).observe(sec);
+  requestAnimationFrame(quadro);
+}
+
+/* ---------- ABERTURA: estrelas → puxão → as 3 órbitas da Atrator ---------- */
+cinema(document.getElementById('sobre'), (() => {
+  const rnd = semeado(5), P = [];
+  const aneis = [{r:.42, v:.55, nome:'01 · Automação e IA'}, {r:.7, v:.36, nome:'02 · Sistemas sob medida'}, {r:1, v:.24, nome:'03 · Web'}];
+  let cx, cy, R, focoAnt = -2;
+  const cenaLinhas = document.querySelector('#sobre .linhas3').closest('.cena'), itens = [...cenaLinhas.querySelectorAll('.linhas3 li')];
+  return {
+    init(st){
+      const N = st.mob ? 700 : 1500;
+      for (let i = 0; i < N; i++){
+        const m = i % 10;
+        P.push({ e:[rnd(), rnd()], z:.25 + rnd()*.75, tw:rnd()*6.28, verde:rnd() < .07,
+          anel: m < 2 ? 0 : m < 5 ? 1 : m < 8 ? 2 : -1, a:rnd()*6.28, d:(rnd()-.5)*(st.mob ? 10 : 16) });
+      }
+    },
+    tam(st){
+      if (st.mob){ cx = st.W*.5; cy = st.H*.29; R = Math.min(st.W*.43, st.H*.25); }
+      else { cx = st.W*.69; cy = st.H*.5; R = Math.min(st.W*.21, st.H*.4); }
+    },
+    quadro(st, p, tm){
+      const {g, W, H} = st;
+      const e1 = suave((p-.14)/.28), e2 = suave((p-.43)/.2), e3 = suave((p-.72)/.2);
+      const foco = p >= .47 && p < .72 ? Math.min(2, Math.floor((p-.47)/.25*3)) : -1;
+      if (foco !== focoAnt){ focoAnt = foco; itens.forEach((li, k) => li.classList.toggle('ativo', k === foco)); cenaLinhas.classList.toggle('foco', foco >= 0); }
+      g.fillStyle = '#0B0C0E'; g.fillRect(0, 0, W, H);
+      const diag = Math.hypot(W, H)*.6;
+
+      // linhas finas das órbitas
+      if (e2 > 0) aneis.forEach(A => {
+        const k = aneis.indexOf(A), real = foco === k;
+        g.save(); g.translate(cx, cy); g.rotate(ROT); g.strokeStyle = real ? 'rgba(190,242,100,'+(.45*e2)+')' : 'rgba(242,243,238,'+(.08*e2)+')'; g.lineWidth = real ? 1.4 : 1;
+        g.beginPath(); g.ellipse(0, 0, R*A.r, R*A.r*.32, 0, 0, 6.28); g.stroke(); g.restore();
+      });
+
+      for (const s of P){
+        const sx = s.e[0]*W + st.mx*-46*s.z + Math.sin(tm*.12 + s.tw)*8*s.z;
+        const sy = s.e[1]*H + st.my*-34*s.z + Math.cos(tm*.1 + s.tw)*6*s.z;
+        const dx = sx - cx, dy = sy - cy, dist = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
+        const nd = dist*(1 - .8*e1), na = ang + e1*(2.6 - Math.min(dist/diag, 1)*1.8) + tm*.2*e1;
+        let q = [cx + Math.cos(na)*nd, cy + Math.sin(na)*nd*(1 - .5*e1)];
+        let al = .18 + .45*s.z;
+        if (s.anel >= 0){
+          const A = aneis[s.anel], aa = s.a + tm*A.v*.3, rx = R*A.r + s.d, ry = rx*.32;
+          const x = Math.cos(aa)*rx, y = Math.sin(aa)*ry;
+          q = mix(q, [cx + x*cR - y*sR, cy + x*sR + y*cR], e2);
+          al += .25*e2;
+          if (foco >= 0) al *= s.anel === foco ? 1.6 : .45;
+        } else al *= 1 - .55*e2;
+        al *= .7 + .3*Math.sin(tm*1.6 + s.tw);
+        const tamP = (.7 + s.z*1.3)*(1 - .25*e1);
+        g.fillStyle = s.verde ? 'rgba(190,242,100,'+Math.min(1, al*1.4)+')' : 'rgba(242,243,238,'+al+')';
+        g.fillRect(q[0], q[1], tamP, tamP);
+      }
+
+      // o ponto verde: a força que puxa
+      const rp = (st.mob ? 5 : 7) * (.6 + .4*e1 + .15*Math.sin(tm*2));
+      g.fillStyle = 'rgba(190,242,100,.08)'; g.beginPath(); g.arc(cx, cy, rp*3, 0, 6.28); g.fill();
+      g.fillStyle = '#BEF264'; g.beginPath(); g.arc(cx, cy, rp, 0, 6.28); g.fill();
+
+      // um ponto e um nome em cada órbita
+      if (e2 > .05){
+        g.font = '500 ' + (st.mob ? 10 : 12) + 'px "JetBrains Mono", monospace';
+        aneis.forEach((A, k) => {
+          const aa = tm*A.v*.3 + k*2.2 + 2.4, rx = R*A.r, ry = rx*.32;
+          const x = Math.cos(aa)*rx, y = Math.sin(aa)*ry, px = cx + x*cR - y*sR, py = cy + x*sR + y*cR;
+          g.globalAlpha = e2*(1 - .35*e3)*(foco < 0 || foco === k ? 1 : .35);
+          g.fillStyle = k === 0 ? '#BEF264' : '#F2F3EE';
+          g.beginPath(); g.arc(px, py, k === 0 ? 5 : 3.5, 0, 6.28); g.fill();
+          g.fillStyle = k === 0 || foco === k ? '#BEF264' : '#8A8F98';
+          const dir = px > cx; g.textAlign = dir ? 'right' : 'left';
+          g.fillText(A.nome.toUpperCase(), px + (dir ? -12 : 12), py - 10); g.textAlign = 'left';
+          g.globalAlpha = 1;
+        });
+      }
+    }
+  };
+})());
+
+/* ---------- PRODUTO: caos → puxão → órbita → logo, guiado pela rolagem ---------- */
+cinema(document.getElementById('cine'), (() => {
+  const rnd = semeado(11), P = [];
+  // elipse do logo (mesma do simbolo.svg: centro 50,63 · raios 38 e 11 · -14°), em unidades do logo (0 a 100)
+  const elipse = (a, d=0) => { const x = (38+d)*Math.cos(a), y = (11+d*.3)*Math.sin(a); return [50+x*cR-y*sR, 63+x*sR+y*cR]; };
+  let S, ox, oy, ponto = 0, baloes;
+  const tela = q => [ox + (q[0]-50)*S, oy + (q[1]-50)*S];
+  function balao(g, x, y, a, esc){
+    const w = 128*esc, h = 54*esc;
+    g.globalAlpha = a; g.strokeStyle = '#F2F3EE'; g.lineWidth = 1.2;
+    g.beginPath(); g.roundRect(x - w/2, y - h/2, w, h, [18*esc, 18*esc, 18*esc, 4*esc]); g.stroke();
+    g.fillStyle = '#8A8F98';
+    for (let k = -1; k <= 1; k++){ g.beginPath(); g.arc(x + k*18*esc, y, 3.4*esc, 0, 6.28); g.fill(); }
+    g.globalAlpha = 1;
+  }
+  return {
+    init(st){
+      const N = st.mob ? 650 : 1400;
+      for (let i = 0; i < N; i++){
+        const tipo = i < N*.6 ? 0 : i < N*.82 ? 1 : 2; // 0 órbita · 1 letra A · 2 fundo
+        const p = { tipo, verde: rnd() < .1, tw: rnd()*6.28, sz: .9 + rnd()*1.1,
+          k: [rnd(), rnd()], dv: [rnd()-.5, rnd()-.5],
+          sr: 8 + Math.pow(rnd(), .8)*74, braco: (i % 2)*Math.PI, sj: (rnd()-.5)*.5,
+          oa: rnd()*6.28, od: (rnd()-.5)*(tipo === 0 ? 3 : 7), st: [rnd(), rnd()] };
+        if (tipo === 1){ const t = rnd(), lado = rnd() < .5 ? -1 : 1, j = (rnd()-.5)*6; p.a = [50 + lado*23*t + j*.95, 16 + 68*t - lado*j*.32]; }
+        P.push(p);
+      }
+      baloes = st.mob ? [[.14,.16],[.62,.12],[.2,.42],[.66,.38]] : [[.5,.2],[.8,.3],[.58,.66],[.86,.72]];
+    },
+    tam(st){
+      const {W, H} = st;
+      if (st.mob){ S = Math.min(W*.0092, H*.0043); ox = W*.5; oy = Math.max(H*.27, 96 + 34*S); }
+      else { S = Math.min(W*.0044, H*.0072); ox = W*.71; oy = H*.5; }
+    },
+    quadro(st, prog, tm, dt){
+      const {g, W, H} = st;
+      const e1 = suave((prog-.14)/.24), e2 = suave((prog-.42)/.18), e3 = suave((prog-.66)/.2), nitido = suave((e3-.55)/.45);
+      g.fillStyle = '#0B0C0E'; g.fillRect(0, 0, W, H);
+
+      const ab = 1 - suave(e1*1.8);
+      if (ab > 0) baloes.forEach(([bx, by], i) => {
+        const dx = Math.sin(tm*.5 + i*2)*10 + st.mx*-30, dy = Math.cos(tm*.4 + i)*8 + st.my*-20;
+        const q = mix([bx*W + dx, by*H + dy], tela([50, 63]), e1*.6);
+        balao(g, q[0], q[1], ab*.55, (st.mob ? .75 : 1)*(1 - e1*.5));
+      });
+
+      const giro = tm*.18*(1 - e3);
+      for (const p of P){
+        const c = [p.k[0]*W + Math.sin(tm*.35 + p.tw)*26*p.dv[0] + st.mx*-24, p.k[1]*H + Math.cos(tm*.3 + p.tw)*22*p.dv[1] + st.my*-18];
+        const a1 = p.braco + p.sr*.075 + p.sj - tm*.6, sp = tela([50 + p.sr*Math.cos(a1), 63 + p.sr*Math.sin(a1)*(1 - .45*e1)]);
+        const fundo = [p.st[0]*W, p.st[1]*H];
+        const orb = p.tipo === 2 ? fundo : tela(elipse(p.oa + giro, p.od));
+        const fim = p.tipo === 0 ? tela(elipse(p.oa + giro, p.od*.4)) : p.tipo === 1 ? tela(p.a) : fundo;
+        let q = mix(c, sp, e1); q = mix(q, orb, e2); q = mix(q, fim, e3);
+        let al = (p.verde ? .85 : .5) + (p.tipo === 0 ? .35*e2*(1-e3) : 0);
+        if (p.tipo === 2) al *= 1 - .65*e2; else al *= 1 - .7*nitido;
+        al *= .75 + .25*Math.sin(tm*2 + p.tw);
+        const s = p.sz*(1.25 - .35*e2);
+        g.fillStyle = p.verde ? 'rgba(190,242,100,'+al+')' : 'rgba(242,243,238,'+al+')';
+        g.fillRect(q[0], q[1], s, s);
+      }
+
+      if (e2 > 0 && nitido < 1){
+        const ce = tela([50,63]);
+        g.save(); g.translate(ce[0], ce[1]); g.rotate(ROT); g.strokeStyle = 'rgba(190,242,100,'+(.35*e2*(1-nitido))+')'; g.lineWidth = 1.2;
+        g.beginPath(); g.ellipse(0, 0, 38*S, 11*S, 0, 0, 6.28); g.stroke(); g.restore();
+      }
+      if (e2 > 0){
+        ponto += dt*1.3*(1 - e3);
+        if (e3 > 0){ const alvoA = Math.round(ponto/6.2832)*6.2832; ponto += (alvoA - ponto)*.12*e3; }
+        const d = tela(elipse(ponto)), r = 5.5*S*(.5 + .5*e2);
+        g.fillStyle = 'rgba(190,242,100,'+(.08*e2*(1-nitido))+')'; g.beginPath(); g.arc(d[0], d[1], r*1.7, 0, 6.28); g.fill();
+        g.fillStyle = 'rgba(190,242,100,'+e2+')'; g.beginPath(); g.arc(d[0], d[1], r, 0, 6.28); g.fill();
+      }
+      if (nitido > 0){
+        g.globalAlpha = nitido; g.lineCap = 'round'; g.lineJoin = 'round';
+        const a = tela([27,84]), b = tela([50,16]), c = tela([73,84]);
+        g.strokeStyle = '#F2F3EE'; g.lineWidth = 7*S; g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(b[0],b[1]); g.lineTo(c[0],c[1]); g.stroke();
+        const ce = tela([50,63]);
+        g.save(); g.translate(ce[0], ce[1]); g.rotate(ROT); g.strokeStyle = '#BEF264'; g.lineWidth = 3*S;
+        g.beginPath(); g.ellipse(0, 0, 38*S, 11*S, 0, 0, 6.28); g.stroke(); g.restore();
+        g.globalAlpha = 1;
+      }
+    }
+  };
+})());
+
+/* ---------- CÉU DO SITE: estrelas com profundidade, rolagem e mouse ---------- */
+(function(){
+  const cv = document.getElementById('ceu'), g = cv.getContext('2d'), rnd = semeado(23), E = [];
+  let W, H, pede = true;
+  for (let i = 0; i < 170; i++) E.push({x:rnd(), y:rnd(), z:.2 + rnd()*.8, verde:rnd() < .08, tw:rnd()*6.28});
+  function tam(){ const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; g.setTransform(dpr,0,0,dpr,0,0); pede = true; }
+  function quadro(t){
+    requestAnimationFrame(quadro);
+    if (!pede && reduz) return;
+    pede = false;
+    g.clearRect(0, 0, W, H);
+    const sy = scrollY;
+    for (const e of E){
+      let x = e.x*W, y = ((e.y*H*1.4 - sy*e.z*.18) % (H*1.4) + H*1.4) % (H*1.4) - H*.2;
+      const dx = mouse.px - x, dy = mouse.py - y, d = Math.hypot(dx, dy);
+      let brilho = 0;
+      if (d < 170){ const k = 1 - d/170; x += dx*k*.1*e.z; y += dy*k*.1*e.z; brilho = k; } // atração perto do cursor
+      const al = (.12 + .38*e.z)*(.75 + .25*Math.sin(t/900 + e.tw)) + brilho*.45;
+      const s = .8 + e.z*1.2 + brilho*1.2;
+      g.fillStyle = e.verde || brilho > .55 ? 'rgba(190,242,100,'+al+')' : 'rgba(242,243,238,'+al+')';
+      g.fillRect(x, y, s, s);
+    }
+  }
+  tam(); addEventListener('resize', tam); requestAnimationFrame(quadro);
+})();
+
+/* ---------- barra de progresso e mapa das seções ---------- */
+(function(){
+  const barra = document.getElementById('progresso'), mapa = document.getElementById('mapa');
+  const secs = [...mapa.querySelectorAll('a')].map(a => [a, document.querySelector(a.getAttribute('href'))]);
+  function atual(){
+    const h = document.documentElement.scrollHeight - innerHeight;
+    barra.style.transform = 'scaleX(' + (h > 0 ? scrollY/h : 0) + ')';
+    let ativo = secs[0][0];
+    secs.forEach(([a, s]) => { if (s && s.getBoundingClientRect().top < innerHeight*.45) ativo = a; });
+    secs.forEach(([a]) => a.classList.toggle('on', a === ativo));
+    const h2 = ativo.getAttribute('href'); mapa.classList.toggle('vis', h2 !== '#sobre' && h2 !== '#cine');
+  }
+  addEventListener('scroll', atual, {passive:true}); atual();
+})();
+
+/* ---------- títulos entram palavra por palavra ---------- */
+document.querySelectorAll('.sec-head h2, .final h2').forEach(h => {
+  let i = 0;
+  const parte = no => {
+    if (no.nodeType === 3){
+      const f = document.createDocumentFragment();
+      no.textContent.split(/(\s+)/).forEach(w => {
+        if (!w) return;
+        if (/^\s+$/.test(w)){ f.appendChild(document.createTextNode(w)); return; }
+        const o = document.createElement('span'); o.className = 'palavra';
+        const d = document.createElement('span'); d.textContent = w; d.style.setProperty('--i', i++);
+        o.appendChild(d); f.appendChild(o);
+      });
+      no.replaceWith(f);
+    } else if (no.nodeType === 1 && no.tagName !== 'BR') [...no.childNodes].forEach(parte);
+  };
+  [...h.childNodes].forEach(parte);
+});
+
+/* ---------- CARRO-CHEFE: conversa animada ---------- */
+const cenas = {
+  atende:[
+    ['c','Oi! Vocês fazem design de sobrancelha? Quanto custa?','22:47'],
+    ['a','Oi! Fazemos sim 😊 Design simples sai R$ 45 e com henna R$ 60. Leva uns 40 minutos.','22:47'],
+    ['c','Vocês ficam onde?','22:48'],
+    ['a','Av. Epitácio Pessoa, 1200, sala 3. Tem estacionamento na frente. Quer que eu veja um horário para você?','22:48']
+  ],
+  agenda:[
+    ['c','Quero marcar o design com henna','10:12'],
+    ['a','Perfeito! Tenho amanhã (quinta) às 14h, 15h30 ou 17h. Qual fica melhor?','10:12'],
+    ['c','15h30','10:13'],
+    ['a','card|Marcado ✅<br><b>Quinta, 15h30</b> · Design com henna<br>Com a Carla. Te mando um lembrete na véspera.','10:13']
+  ],
+  lembra:[
+    ['a','Oi, Júlia! Passando para lembrar do seu horário amanhã, quinta, às 15h30 💛 Posso confirmar?','18:00'],
+    ['c','Confirmado!','18:21'],
+    ['a','Obrigada! Se precisar remarcar é só me chamar aqui.','18:21']
+  ],
+  cobra:[
+    ['a','Oi, Júlia! Obrigada pela visita hoje 💛 Segue o Pix para facilitar:','16:40'],
+    ['a','pix|Design com henna|R$ 60,00','16:40'],
+    ['c','Pronto, paguei!','16:52'],
+    ['a','Recebido ✅ Até a próxima!','16:52']
+  ]
+};
+const ordem = ['atende','agenda','lembra','cobra'];
+const porRolagem = matchMedia('(min-width:961px)').matches && !reduz;
+const msgs = document.getElementById('msgs'), status = document.getElementById('status');
+let cenaAtual = 0, token = 0, timerProx;
+const espera = ms => new Promise(r => setTimeout(r, ms));
+function bolha([q,t,h]){
+  const d = document.createElement('div'); d.className = 'msg ' + q;
+  if (t.startsWith('card|')) { d.classList.add('card-msg'); d.innerHTML = t.slice(5) + '<span class="hr">'+h+'</span>'; }
+  else if (t.startsWith('pix|')) { const [,s,v] = t.split('|'); d.classList.add('card-msg'); d.innerHTML = 'Pix copia e cola<div class="pix"><span>'+s+'</span><b>'+v+'</b></div><span class="hr">'+h+'</span>'; }
+  else d.innerHTML = t + '<span class="hr">'+h+'</span>';
+  return d;
+}
+async function toca(i){
+  const meu = ++token; cenaAtual = i; clearTimeout(timerProx);
+  document.querySelectorAll('.aba').forEach((a,k) => { a.classList.toggle('ativa', k===i); a.setAttribute('aria-selected', k===i); const bi = a.querySelector('.barra i'); bi.style.transition='none'; bi.style.width='0'; });
+  msgs.innerHTML = '';
+  const lista = cenas[ordem[i]];
+  let total = 0; lista.forEach(m => total += m[0]==='a' ? 1700 : 1100); total += 2600;
+  const barra = document.querySelectorAll('.aba')[i].querySelector('.barra i');
+  if (!porRolagem) requestAnimationFrame(() => { barra.style.transition = 'width '+total+'ms linear'; barra.style.width = '100%'; });
+  for (const m of lista){
+    if (meu !== token) return;
+    if (m[0]==='a'){ status.textContent = 'digitando…'; const dg = document.createElement('div'); dg.className='digitando'; dg.innerHTML='<i></i><i></i><i></i>'; msgs.appendChild(dg); await espera(1100); dg.remove(); status.textContent = 'online'; if (meu!==token) return; msgs.appendChild(bolha(m)); await espera(600); }
+    else { await espera(500); if (meu!==token) return; msgs.appendChild(bolha(m)); await espera(600); }
+  }
+  if (!porRolagem) timerProx = setTimeout(() => { if (meu===token) toca((i+1)%ordem.length); }, 2600);
+}
+const pin = document.getElementById('pin'), prodBox = pin.querySelector('.produto');
+function pinInfo(){ const r = pin.getBoundingClientRect(), topo = parseFloat(getComputedStyle(prodBox).top) || 0, curso = pin.offsetHeight - prodBox.offsetHeight; return {r, topo, curso, p: cl((topo - r.top)/curso)}; }
+document.querySelectorAll('.aba').forEach((a,i) => a.addEventListener('click', () => {
+  if (!porRolagem) return toca(i);
+  const {r, topo, curso} = pinInfo();
+  scrollTo({top: scrollY + r.top - topo + (i + .5)/4*curso, behavior:'smooth'});
+}));
+if (porRolagem) addEventListener('scroll', () => {
+  const {r, p} = pinInfo();
+  if (r.top > innerHeight || r.bottom < 0) return;
+  const i = Math.min(3, Math.floor(p*4));
+  if (i !== cenaAtual) toca(i);
+  const bi = document.querySelectorAll('.aba')[i].querySelector('.barra i'); bi.style.transition = 'none'; bi.style.width = (cl(p*4 - i)*100)+'%';
+}, {passive:true});
+const ioChat = new IntersectionObserver(es => { if (es[0].isIntersecting){ toca(0); ioChat.disconnect(); } }, {threshold:.3});
+ioChat.observe(document.querySelector('.celular'));
+
+/* ---------- chaves (toggle) ---------- */
+function chave(el, onChange){
+  const pil = el.querySelector('.pilula'), bts = el.querySelectorAll('button');
+  function poe(i){ bts.forEach((b,k)=>b.classList.toggle('on',k===i)); pil.style.left = bts[i].offsetLeft+'px'; pil.style.width = bts[i].offsetWidth+'px'; el.classList.toggle('depois', i>0); onChange(i); }
+  bts.forEach((b,i)=>b.addEventListener('click',()=>poe(i)));
+  addEventListener('resize',()=>poe([...bts].findIndex(b=>b.classList.contains('on'))));
+  requestAnimationFrame(()=>poe(0));
+  return poe;
+}
+
+/* ---------- antes x depois ---------- */
+const vs = [
+  ['Mensagem às 22h','Fica para amanhã. O cliente fecha com outro.','Respondida na hora, com preço e horário livre.'],
+  ['Agenda','Caderno, print e memória.','Marcada sozinha, sem horário duplicado.'],
+  ['Faltas','Cliente esquece e o horário fica vazio.','Lembrete na véspera e confirmação automática.'],
+  ['Cobrança','Você lembra quando lembra.','Pix enviado na conversa, no momento certo.'],
+  ['Seu tempo','Preso no celular o dia inteiro.','Livre para atender quem está na sua frente.']
+];
+const linhasVs = document.getElementById('linhasVs'), vsBox = document.getElementById('versusBox');
+linhasVs.innerHTML = vs.map(l => '<div class="linha-v"><span class="k">'+l[0]+'</span><span class="v">'+l[1]+'</span></div>').join('');
+chave(document.getElementById('chaveVs'), i => {
+  vsBox.classList.toggle('depois', i===1);
+  linhasVs.querySelectorAll('.v').forEach((v,k) => { v.classList.add('troca'); setTimeout(()=>{ v.textContent = vs[k][i+1]; v.classList.remove('troca'); }, 220 + k*60); });
+});
+
+/* ---------- serviços: borda que segue o mouse ---------- */
+document.querySelectorAll('.serv,.plano').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX-r.left)+'px'); c.style.setProperty('--y', (e.clientY-r.top)+'px'); }));
+
+/* ---------- passos e contadores ---------- */
+(function(){ // passos acendem conforme a rolagem
+  const ps = document.getElementById('passos'), pr = document.getElementById('prog'), itens = ps.querySelectorAll('.passo');
+  pr.style.transition = 'none';
+  function f(){ const r = ps.getBoundingClientRect(), p = reduz ? 1 : cl((innerHeight*.8 - r.top)/(innerHeight*.55));
+    pr.style.width = (p*100)+'%'; itens.forEach((it,k) => it.classList.toggle('on', p >= k/itens.length + .04)); }
+  addEventListener('scroll', f, {passive:true}); f();
+})();
+const ioN = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target, fim = +el.dataset.conta, t0 = performance.now(); (function f(t){ const k = Math.min((t-t0)/1400,1); el.textContent = Math.round(fim*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(f); })(t0); ioN.unobserve(el); }), {threshold:.6});
+document.querySelectorAll('[data-conta]').forEach(el => ioN.observe(el));
+
+/* ---------- POR QUE ATRATOR: caos -> órbita ---------- */
+(function(){
+  const cv = document.getElementById('orbita'), cx = cv.getContext('2d'), leg = document.getElementById('legOrb');
+  let W, H, dpr, modo = 0, la = 0, ls = .42, t = 0;
+  const N = 260, pts = [];
+  for (let i=0;i<N;i++) pts.push({x:Math.random(), y:Math.random(), vx:(Math.random()-.5)*.004, vy:(Math.random()-.5)*.004, a:Math.random()*Math.PI*2, w:.006+Math.random()*.006, f:.85+Math.random()*.3, c:Math.random()<.08,
+    g:Math.pow(Math.random(), .8), br:i%2, gs:(Math.random()-.5)*(i%5===0 ? 2.6 : .32), gr:Math.random()-.5, sx:null, sy:null});
+  function tam(){ dpr = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+  tam(); addEventListener('resize', tam);
+  const logo = new Image(); logo.src = 'assets/simbolo.svg';
+  const gt = -20*Math.PI/180, cg = Math.cos(gt), sg = Math.sin(gt);
+  function quadro(){
+    t++;
+    la += ((modo?1:0) - la) * .035; ls += ((modo===2 ? .24 : .42) - ls) * .035;
+    cx.clearRect(0,0,W,H);
+    const cxm = W/2, cym = H/2, rx = W*.36, ry = W*.11, rot = -14*Math.PI/180, cr = Math.cos(rot), sr = Math.sin(rot);
+    const lcy = cym - W*.02, giro = t*.002;
+    if (la > .02){ cx.globalAlpha = la; const L = W*ls; cx.drawImage(logo, cxm-L/2, lcy-L/2, L, L); cx.globalAlpha = 1; }
+    for (const p of pts){
+      p.x += p.vx; p.y += p.vy; if (p.x<0||p.x>1) p.vx*=-1; if (p.y<0||p.y>1) p.vy*=-1;
+      p.a += p.w;
+      let tx, ty;
+      if (modo === 0){ tx = p.x*W; ty = p.y*H; }
+      else if (modo === 1){
+        const ex = Math.cos(p.a)*rx*p.f, ey = Math.sin(p.a)*ry*p.f;
+        tx = cxm + ex*cr - ey*sr; ty = cym + W*.08 + ex*sr + ey*cr;
+      } else {
+        /* galáxia: dois braços em espiral girando devagar em volta do logo */
+        const R = W*(.1 + .34*p.g)*(1 + p.gr*.08), th = p.br*Math.PI + p.g*6.2 + p.gs + giro;
+        const ex = Math.cos(th)*R, ey = Math.sin(th)*R*.62;
+        tx = cxm + ex*cg - ey*sg; ty = lcy + ex*sg + ey*cg;
+      }
+      if (p.sx === null){ p.sx = tx; p.sy = ty; }
+      p.sx += (tx - p.sx) * .06; p.sy += (ty - p.sy) * .06;
+      cx.fillStyle = p.c ? '#BEF264' : 'rgba(242,243,238,'+(modo===2 ? .45 + .4*(1-p.g) : .7)+')';
+      cx.beginPath(); cx.arc(p.sx, p.sy, p.c?2.2:1.4, 0, 7); cx.fill();
+    }
+    requestAnimationFrame(quadro);
+  }
+  quadro();
+  const poe = chave(document.getElementById('chaveOrb'), i => { modo = i; leg.innerHTML = 'estado: <b>'+['caos','atrator','galáxia'][i]+'</b>'; });
+  const ioO = new IntersectionObserver(es => { if (es[0].isIntersecting){ setTimeout(()=>poe(1), 1400); ioO.disconnect(); } }, {threshold:.5});
+  ioO.observe(cv);
+})();
+
+/* ---------- CTA final: estrelas ---------- */
+(function(){
+  const cv = document.getElementById('estrelas'), cx = cv.getContext('2d');
+  let W, H, st = [];
+  function tam(){ const d = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0); st = Array.from({length: Math.round(W*H/5000)}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.2+.2, f:Math.random()*6, c:Math.random()<.05})); }
+  tam(); addEventListener('resize', tam);
+  let mx = W/2, my = H/2; cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX-r.left; my = e.clientY-r.top; });
+  (function q(t){
+    cx.clearRect(0,0,W,H);
+    for (const s of st){
+      const dx = mx-s.x, dy = my-s.y, d = Math.hypot(dx,dy), pux = d<220 ? (1-d/220)*14 : 0;
+      const x = s.x + dx/(d||1)*pux, y = s.y + dy/(d||1)*pux;
+      const a = .35 + .35*Math.sin(t/900 + s.f);
+      cx.fillStyle = s.c ? 'rgba(190,242,100,'+(a+.2)+')' : 'rgba(242,243,238,'+a+')';
+      cx.beginPath(); cx.arc(x,y,s.r,0,7); cx.fill();
+    }
+    requestAnimationFrame(q);
+  })(0);
+})();
+</script>
+</body>
+</html>
