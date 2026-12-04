@@ -1,6 +1,9 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/site/index.html" },
+    { "source": "/index.html", "destination": "/site/index.html" },
+    { "source": "/privacidade", "destination": "/site/privacidade.html" },
+    { "source": "/privacidade.html", "destination": "/site/privacidade.html" },
     { "source": "/assets/:file*", "destination": "/site/assets/:file*" }
   ]
 }

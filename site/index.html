@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atrator · Complexidade encontra direção</title>
-<meta name="description" content="Seu WhatsApp atende, agenda, lembra e cobra por você. Automação com IA e software sob medida para pequenas empresas. Pronto em 7 dias, com gente de verdade cuidando.">
-<meta property="og:title" content="Atrator · Complexidade encontra direção">
-<meta property="og:description" content="Seu WhatsApp atende, agenda, lembra e cobra por você.">
+<title>Atrator: automação com IA e sistemas para pequenas empresas</title>
+<meta name="description" content="Atendente com IA no WhatsApp (Atrator.IA), sistema para clínicas veterinárias (AtraVet), sistemas sob medida e sites. A gente monta e cuida, com gente de verdade do outro lado.">
+<link rel="canonical" href="https://www.atrator.tech/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Atrator">
+<meta property="og:url" content="https://www.atrator.tech/">
+<meta property="og:title" content="Atrator: automação com IA e sistemas para pequenas empresas">
+<meta property="og:description" content="Atrator.IA no WhatsApp, AtraVet para clínicas veterinárias, sistemas sob medida e sites. A gente monta e cuida.">
+<meta property="og:image" content="https://www.atrator.tech/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C0E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Atrator","url":"https://www.atrator.tech/","logo":"https://www.atrator.tech/assets/simbolo.svg","email":"contato@atrator.tech","telephone":"+55 83 92003-7703","address":{"@type":"PostalAddress","addressLocality":"João Pessoa","addressRegion":"PB","addressCountry":"BR"},"areaServed":"BR","sameAs":["https://instagram.com/atrator.tech"]}
+</script>
 <link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +63,26 @@ p{margin:0}
 .nav ul a{font-size:14px;color:var(--nevoa);transition:color .2s}
 .nav ul a:hover{color:var(--luz)}
 .nav .btn{height:42px;padding:0 18px;font-size:14px}
-@media(max-width:860px){.nav ul{display:none}}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--linha);border-radius:12px;background:transparent;cursor:pointer;place-items:center;padding:0}
+.menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:18px;height:1.5px;background:var(--luz);position:relative;transition:transform .3s var(--ease),background .2s}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0}
+.menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+.nav.aberto .menu-btn i{background:transparent}
+.nav.aberto .menu-btn i::before{transform:translateY(6px) rotate(45deg)}
+.nav.aberto .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
+.nav-dir{display:flex;align-items:center;gap:10px}
+.menu-mob{display:none}
+@media(max-width:1024px){
+  .nav ul{display:none}
+  .menu-btn{display:grid}
+  .nav.aberto{background:rgba(11,12,14,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linha)}
+  .nav.aberto .menu-mob{display:grid;gap:2px;padding:8px 24px 24px;max-height:calc(100svh - 72px);overflow:auto}
+  .menu-mob a{padding:13px 0;border-bottom:1px solid var(--linha);font:500 17px Sora,Inter,sans-serif;color:var(--luz)}
+  .menu-mob a span{font:500 11px 'JetBrains Mono',monospace;color:var(--nevoa);margin-right:12px}
+  .menu-mob .btn{margin-top:18px;justify-content:center;border-bottom:0;font:600 15px Inter,sans-serif;color:var(--vacuo)}
+}
+@media(max-width:480px){.nav-dir>.btn{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 80px;overflow:hidden}
@@ -158,24 +189,79 @@ section{padding:120px 0;position:relative}
 .linha-v .k{font:500 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa)}
 .linha-v .v{font:500 18px/1.4 Sora,Inter,system-ui,sans-serif;letter-spacing:-.01em;transition:opacity .25s,transform .35s var(--ease)}
 .linha-v .v.troca{opacity:0;transform:translateX(-10px)}
-.versus.depois .linha-v .v{color:var(--luz)}
-.versus:not(.depois) .linha-v .v{color:#B9BCC2;text-decoration:line-through;text-decoration-color:rgba(239,107,98,.55);text-decoration-thickness:1.5px}
+.linha-v .v .dep,.versus.depois .linha-v .v .ant{display:none}
+.versus.depois .linha-v .v .dep{display:inline;color:var(--luz)}
+.versus:not(.depois) .linha-v .v .ant{color:#B9BCC2;text-decoration:line-through;text-decoration-color:rgba(239,107,98,.55);text-decoration-thickness:1.5px}
+.versus-nota{font-size:15px;color:var(--nevoa);margin-top:8px;max-width:520px}
+.fecho{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding:28px;border:1px solid var(--linha);border-radius:20px;background:var(--card)}
+.fecho p{font:500 20px/1.35 Sora,Inter,sans-serif;letter-spacing:-.01em;max-width:560px}
 @media(max-width:640px){.linha-v{grid-template-columns:1fr;gap:6px}}
 
 /* ---------- serviços ---------- */
-.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.serv{position:relative;border:1px solid var(--linha);border-radius:20px;padding:32px;background:var(--card);overflow:hidden;min-height:320px;display:flex;flex-direction:column}
-.serv::before,.plano::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(300px circle at var(--x,50%) var(--y,0%),rgba(190,242,100,.55),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
-.serv:hover::before,.plano:hover::before{opacity:1}
+.servicos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.serv{position:relative;border:1px solid var(--linha);border-radius:20px;padding:28px;background:var(--card);overflow:hidden;min-height:400px;display:flex;flex-direction:column}
+.serv .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--linha);font-size:14px;font-weight:600;position:relative;z-index:1}
+.serv .links a{color:var(--luz);transition:color .2s}
+.serv .links a.zap-l{color:var(--sinal)}
+.serv .links a:hover{color:var(--sinal)}
+.serv::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(300px circle at var(--x,50%) var(--y,0%),rgba(190,242,100,.55),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.serv:hover::before{opacity:1}
 .serv .num{font:500 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--nevoa)}
-.serv svg.ic{width:36px;height:36px;stroke:var(--sinal);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:40px 0 24px}
-.serv h3{font-size:26px}
+.serv svg.ic{width:36px;height:36px;stroke:var(--sinal);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:32px 0 22px}
+.serv h3{font-size:24px}
 .serv p{color:var(--nevoa);margin-top:12px;font-size:15px}
 .serv ul{list-style:none;padding:0;margin:auto 0 0;padding-top:24px;display:flex;flex-wrap:wrap;gap:8px}
 .serv li{font-size:13px;border:1px solid var(--linha);border-radius:99px;padding:5px 12px;color:#C4C7CC}
 .serv.destaque{border-color:#3a3e46}
-.serv.destaque .selo{position:absolute;top:28px;right:28px;font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--vacuo);background:var(--sinal);border-radius:6px;padding:4px 8px}
-@media(max-width:960px){.servicos{grid-template-columns:1fr}}
+.serv .selo{position:absolute;top:26px;right:26px;font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--vacuo);background:var(--sinal);border-radius:6px;padding:4px 8px}
+.serv .selo.linha{background:transparent;color:var(--sinal);border:1px solid var(--sinal)}
+@media(max-width:1100px){.servicos{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.servicos{grid-template-columns:1fr}.serv{min-height:0}}
+
+/* ---------- AtraVet ---------- */
+#atravet{overflow:hidden}
+#atravet::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 85% 18%,rgba(190,242,100,.06),transparent 70%),radial-gradient(45% 40% at 10% 75%,rgba(139,92,246,.08),transparent 70%)}
+.vet{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+.vet-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vet-item{border:1px solid var(--linha);border-radius:var(--r);padding:22px;background:var(--card);position:relative}
+.vet-item h3{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vet-item p{font-size:14.5px;color:var(--nevoa)}
+.vet-item.forte{border-color:var(--sinal)}
+.etq{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;border-radius:5px;padding:3px 6px;color:var(--vacuo);background:var(--sinal)}
+.etq.linha{background:transparent;color:var(--nevoa);border:1px solid var(--linha)}
+.vet-item.breve{border-style:dashed;background:transparent}
+.vet-lado{position:sticky;top:96px}
+.vet-cel .tela{height:auto}
+.portal{padding:16px 14px 18px;display:grid;gap:12px}
+.p-bloco{border:1px solid var(--linha);border-radius:14px;padding:12px 14px;background:var(--card)}
+.p-bloco .mono{font-size:10px;display:block;margin-bottom:8px}
+.p-linha{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:5px 0}
+.p-linha small{font:500 11px 'JetBrains Mono',monospace;color:var(--nevoa)}
+.p-linha em{font:500 11px 'JetBrains Mono',monospace;font-style:normal;border-radius:5px;padding:2px 6px}
+.p-linha em.ok{color:var(--sinal);border:1px solid rgba(190,242,100,.4)}
+.p-linha em.alerta{color:#EF6B62;border:1px solid rgba(239,107,98,.45)}
+.p-btn{height:44px;border-radius:99px;background:var(--sinal);color:var(--vacuo);font:600 14px Inter,sans-serif;display:grid;place-items:center}
+.pet-av{font:600 16px Sora,sans-serif;color:var(--sinal)}
+.vet-rodape{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid var(--linha)}
+.vet-rodape p{color:#C4C7CC;max-width:560px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:40px}
+.galeria figure{margin:0;border:1px solid var(--linha);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.galeria img{width:100%;height:auto}
+.galeria figcaption{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa);padding:10px 14px}
+.galeria:not(:has(figure:not([hidden]))){display:none}
+@media(max-width:960px){.vet{grid-template-columns:1fr}.vet-lado{position:static}}
+@media(max-width:560px){.vet-grade{grid-template-columns:1fr}}
+
+/* ---------- sistemas e web ---------- */
+.sob{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sob article{border:1px solid var(--linha);border-radius:20px;padding:32px;background:var(--card);display:flex;flex-direction:column;scroll-margin-top:96px}
+.sob h3{font-size:28px;margin:14px 0 12px}
+.sob p{color:var(--nevoa)}
+.sob ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.sob li{display:flex;gap:12px;align-items:baseline;color:#C4C7CC;font-size:15px}
+.sob li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sinal);transform:translateY(-2px)}
+.sob .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.sob{grid-template-columns:1fr}}
 
 /* ---------- como funciona ---------- */
 .passos{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
@@ -193,23 +279,7 @@ section{padding:120px 0;position:relative}
 .numero span{display:block;margin-top:14px;color:var(--nevoa);font-size:15px}
 @media(max-width:760px){.numeros{grid-template-columns:1fr}}
 
-/* ---------- planos ---------- */
-.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
-.plano{position:relative;border:1px solid var(--linha);border-radius:20px;padding:32px;background:var(--card);display:flex;flex-direction:column}
-.plano.destaque{border-color:var(--sinal)}
-.plano .selo{position:absolute;top:-11px;left:32px;font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--vacuo);background:var(--sinal);border-radius:6px;padding:4px 8px}
-.plano h3{font-size:26px}
-.plano .para{color:var(--nevoa);font-size:15px;margin-top:8px}
-.plano .preco{margin:28px 0 24px;padding-bottom:24px;border-bottom:1px solid var(--linha);min-height:92px;display:flex;flex-direction:column;justify-content:flex-end}
-.plano .preco small{font:500 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--nevoa);margin-bottom:6px}
-.plano .preco b{font:600 clamp(32px,3.4vw,42px)/1 Sora,Inter,system-ui,sans-serif;letter-spacing:-.03em}
-.plano ul{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:12px}
-.plano li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:15px;color:#C4C7CC;align-items:start}
-.plano li svg{width:18px;height:18px;margin-top:3px;stroke:var(--sinal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.plano li.base{display:block;color:var(--luz);font-weight:500}
-.plano .btn{margin-top:auto;justify-content:center;width:100%}
-.planos-nota{margin-top:28px;text-align:center;font-size:13px;color:var(--nevoa)}
-@media(max-width:960px){.planos{grid-template-columns:1fr}.plano .preco{min-height:0}}
+.nota{margin-top:24px;font-size:13px;color:var(--nevoa)}
 
 /* ---------- por que atrator ---------- */
 .nome{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
@@ -220,6 +290,7 @@ section{padding:120px 0;position:relative}
 .nome h2{font-size:clamp(32px,4.4vw,54px);margin:16px 0 24px}
 .nome .txt p{font-size:18px;color:#C4C7CC;margin-bottom:18px}
 .nome .txt p.mut{color:var(--nevoa);font-size:16px}
+.palco-nota{margin-top:14px;text-transform:none;letter-spacing:.02em;font-size:12px}
 .citacao{margin-top:30px;padding:22px 24px;border-left:2px solid var(--sinal);background:var(--card);border-radius:0 14px 14px 0;font:500 20px/1.4 Sora,Inter,system-ui,sans-serif}
 @media(max-width:960px){.nome{grid-template-columns:1fr}}
 
@@ -272,23 +343,9 @@ footer{border-top:1px solid var(--linha);padding:56px 0 40px}
 .cena .lead{font-size:clamp(17px,1.5vw,20px);color:#C4C7CC;max-width:480px;margin-top:20px}
 .cena h1 + .lead{margin-top:0}
 .cena .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.linhas3{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
-.linhas3 li{opacity:.38;transition:opacity .5s,border-color .5s}
-.linhas3 li.ativo,.cena:not(.foco) .linhas3 li{opacity:1}
-.linhas3 li.ativo{border-top-color:var(--sinal)}
-.linhas3 small{display:block;max-height:0;overflow:hidden;opacity:0;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sinal);transition:max-height .5s,opacity .5s,margin .5s}
-.linhas3 li.ativo small{max-height:40px;opacity:1;margin-top:8px}
-.linhas3 .tag{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--vacuo);background:var(--sinal);border-radius:5px;padding:3px 6px;margin-left:8px;vertical-align:3px}
 .crencas{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
 .crencas li{display:flex;gap:12px;align-items:baseline;color:var(--luz);font-size:16px}
 .crencas i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--sinal);transform:translateY(-2px)}
-.linhas3 li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding-top:18px;border-top:1px solid var(--linha);color:var(--nevoa);font-size:15px}
-.linhas3 li b{font:500 12px 'JetBrains Mono',monospace;color:var(--sinal);padding-top:4px}
-.linhas3 strong{display:block;color:var(--luz);font:600 19px Sora,Inter,sans-serif;margin-bottom:4px}
-.nums3{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
-.nums3 div{border-left:1px solid var(--linha);padding-left:14px}
-.nums3 b{display:block;font:600 34px/1 Sora,Inter,sans-serif;color:var(--sinal);letter-spacing:-.03em}
-.nums3 span{display:block;font-size:13px;color:var(--nevoa);margin-top:6px;max-width:120px}
 .cine-ui{position:absolute;z-index:2;left:max(24px,calc((100vw - 1180px)/2 + 24px));right:max(24px,calc((100vw - 1180px)/2 + 24px));bottom:32px;display:flex;align-items:center;gap:18px}
 .cine-barra{flex:1;max-width:220px;height:1px;background:var(--linha)}
 .cine-barra i{display:block;height:100%;width:0;background:var(--sinal)}
@@ -301,21 +358,13 @@ footer{border-top:1px solid var(--linha);padding:56px 0 40px}
   .cena .lead{font-size:15px;margin-top:12px}
   .cena .ctas{margin-top:18px}
   .cena .mono{font-size:11px}
-  .linhas3{margin-top:14px;gap:8px}
-  #sobre .cena:nth-of-type(3) .lead{display:none}
   .crencas{margin-top:14px;gap:8px}
   .crencas li{font-size:14px}
-  .linhas3 li{padding-top:10px;font-size:13px;grid-template-columns:30px 1fr}
-  .linhas3 strong{font-size:16px}
-  .nums3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-  .nums3 b{font-size:26px}
-  .nums3 span{font-size:11px;max-width:none}
   .cine-ui{left:20px;right:20px;bottom:24px}
   .cine-dica{display:none}
   .cine-palco::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,var(--vacuo) 55%);z-index:1;pointer-events:none}
-  #cine .cena:nth-of-type(4) .mono{display:none}
+  #atrator-ia .cena:nth-of-type(4) .mono{display:none}
 }
-@media(max-width:760px) and (max-height:740px){#sobre .cena:nth-of-type(4) .nums3{display:none}}
 @media(prefers-reduced-motion:reduce){.cine{height:auto}.cine-palco{position:relative}.cine-ui{display:none}}
 
 /* ---------- céu do site, progresso e mapa ---------- */
@@ -351,43 +400,66 @@ main,footer{position:relative;z-index:1}
 <canvas id="ceu" aria-hidden="true"></canvas>
 <div id="progresso" aria-hidden="true"></div>
 <nav id="mapa" aria-label="Seções da página">
-  <a href="#sobre"><span>Sobre a gente</span><i></i></a>
-  <a href="#cine"><span>Atrator.IA</span><i></i></a>
-  <a href="#whatsapp"><span>Na prática</span><i></i></a>
-  <a href="#servicos"><span>Soluções</span><i></i></a>
-  <a href="#como"><span>Como funciona</span><i></i></a>
-  <a href="#planos"><span>Planos</span><i></i></a>
-  <a href="#nome"><span>O nome</span><i></i></a>
-  <a href="#faq"><span>Dúvidas</span><i></i></a>
+  <a href="#sobre"><span>Sobre</span><i></i></a>
+  <a href="#solucoes"><span>Soluções</span><i></i></a>
+  <a href="#atrator-ia"><span>Atrator.IA</span><i></i></a>
+  <a href="#na-pratica"><span>Na prática</span><i></i></a>
+  <a href="#atravet"><span>AtraVet</span><i></i></a>
+  <a href="#sistemas"><span>Sistemas e Web</span><i></i></a>
+  <a href="#como-contratar"><span>Como contratar</span><i></i></a>
+  <a href="#por-que-atrator"><span>O nome</span><i></i></a>
+  <a href="#duvidas"><span>Dúvidas</span><i></i></a>
 </nav>
 
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#topo" class="logo" aria-label="Atrator, início"><img src="assets/simbolo.svg" alt=""><span>atrator<em>.tech</em></span></a>
-    <nav><ul>
+    <nav aria-label="Menu principal"><ul>
       <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#cine">Atrator.IA</a></li>
-      <li><a href="#servicos">Soluções</a></li>
-      <li><a href="#como">Como funciona</a></li>
-      <li><a href="#planos">Planos</a></li>
-      <li><a href="#faq">Dúvidas</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#atrator-ia">Atrator.IA</a></li>
+      <li><a href="#atravet">AtraVet</a></li>
+      <li><a href="#como-contratar">Como contratar</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
     </ul></nav>
-    <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atrator." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <div class="nav-dir">
+      <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atrator." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuMob"><i></i></button>
+    </div>
   </div>
+  <nav class="menu-mob" id="menuMob" aria-label="Menu do celular">
+    <a href="#sobre"><span>01</span>Sobre</a>
+    <a href="#solucoes"><span>02</span>Soluções</a>
+    <a href="#atrator-ia"><span>03</span>Atrator.IA</a>
+    <a href="#na-pratica"><span>04</span>Na prática</a>
+    <a href="#atravet"><span>05</span>AtraVet</a>
+    <a href="#sistemas"><span>06</span>Sistemas e Web</a>
+    <a href="#como-contratar"><span>07</span>Como contratar</a>
+    <a href="#por-que-atrator"><span>08</span>O nome</a>
+    <a href="#duvidas"><span>09</span>Dúvidas</a>
+    <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atrator." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </nav>
 </header>
 
 <main id="topo">
 
-<!-- ABERTURA CINEMATOGRÁFICA: sobre a gente (estrelas → puxão → 3 órbitas) -->
+<!-- ABERTURA CINEMATOGRÁFICA: sobre a gente (estrelas → puxão → 4 órbitas) -->
 <section class="cine" id="sobre" data-nomes="atrator,quem somos,o que fazemos,como trabalhamos">
   <div class="cine-palco">
-    <canvas aria-hidden="true"></canvas>
+    <canvas role="img" aria-label="Estrelas soltas são puxadas por um ponto verde e se organizam em quatro órbitas: Atrator.IA, AtraVet, Sistemas sob medida e Web."></canvas>
 
     <div class="cena">
       <div class="mono">// sobre a Atrator</div>
       <h1>Complexidade<br><em>encontra direção.</em></h1>
       <p class="lead">A gente transforma a bagunça do dia a dia da sua empresa em um sistema que funciona sozinho.</p>
+      <div class="ctas">
+        <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atrator." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
+          Falar com a gente
+        </a>
+        <a class="btn btn-linha" href="#solucoes">Ver soluções ↓</a>
+      </div>
     </div>
     <div class="cena">
       <div class="mono">// quem somos</div>
@@ -396,35 +468,18 @@ main,footer{position:relative;z-index:1}
       <ul class="crencas">
         <li><i></i>A tecnologia trabalha por você, não o contrário.</li>
         <li><i></i>Gente de verdade do outro lado, sempre.</li>
-        <li><i></i>Nada de sistema novo para aprender.</li>
+        <li><i></i>Tudo montado, testado e explicado pela gente.</li>
       </ul>
     </div>
     <div class="cena">
       <div class="mono">// o que a gente faz</div>
-      <h2>Três jeitos de <em>organizar</em> sua empresa.</h2>
-      <p class="lead">Você começa pelo que mais dói. A gente cuida do resto.</p>
-      <ul class="linhas3">
-        <li><b>01</b><span><strong>Automação e IA <em class="tag">carro-chefe</em></strong>A Atrator.IA atende, agenda, lembra e cobra pelo seu WhatsApp, 24 horas.<small>Atendimento · Agenda · Lembretes · Pix</small></span></li>
-        <li><b>02</b><span><strong>Sistemas sob medida</strong>Quando planilha e caderno não dão mais conta, a gente cria o sistema do seu jeito.<small>Painéis · Cadastros · Controle interno</small></span></li>
-        <li><b>03</b><span><strong>Web</strong>Sites e páginas que levam o visitante direto para uma conversa com você.<small>Sites · Landing pages · Biolinks</small></span></li>
-      </ul>
+      <h2>Quatro jeitos de <em>organizar</em> sua empresa.</h2>
+      <p class="lead">Atendimento no WhatsApp, gestão de clínica veterinária, sistemas sob medida e sites. Você começa pelo que mais dói. A gente cuida do resto.</p>
     </div>
     <div class="cena">
       <div class="mono">// como a gente trabalha</div>
       <h2>A gente <em>monta e cuida.</em></h2>
-      <p class="lead">Rápido, com gente de verdade e sem sistema novo para você aprender.</p>
-      <div class="nums3">
-        <div><b>7</b><span>dias para ficar pronto</span></div>
-        <div><b>30</b><span>dias de garantia de correção</span></div>
-        <div><b>2</b><span>ajustes por mês incluídos</span></div>
-      </div>
-      <div class="ctas">
-        <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Atrator." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
-          Falar com a gente
-        </a>
-        <a class="btn btn-linha" href="#cine">Conhecer a Atrator.IA ↓</a>
-      </div>
+      <p class="lead">Da primeira conversa ao ajuste do mês seguinte, com gente de verdade do outro lado.</p>
     </div>
 
     <div class="cine-ui" aria-hidden="true">
@@ -437,14 +492,61 @@ main,footer{position:relative;z-index:1}
 
 <!-- FAIXA -->
 <div class="faixa" aria-hidden="true"><div class="trilho">
-  <span>Atende</span><span>Agenda</span><span>Lembra</span><span>Cobra</span><span>Sistemas sob medida</span><span>Sites</span><span>Automação</span><span>Gente de verdade cuidando</span>
-  <span>Atende</span><span>Agenda</span><span>Lembra</span><span>Cobra</span><span>Sistemas sob medida</span><span>Sites</span><span>Automação</span><span>Gente de verdade cuidando</span>
+  <span>Atrator.IA</span><span>AtraVet</span><span>Sistemas sob medida</span><span>Web</span><span>Atende</span><span>Agenda</span><span>Lembra</span><span>Cobra</span><span>Gente de verdade cuidando</span>
+  <span>Atrator.IA</span><span>AtraVet</span><span>Sistemas sob medida</span><span>Web</span><span>Atende</span><span>Agenda</span><span>Lembra</span><span>Cobra</span><span>Gente de verdade cuidando</span>
 </div></div>
 
-<!-- PRODUTO CINEMATOGRÁFICO: caos → puxão → órbita → logo (Atrator.IA) -->
-<section class="cine" id="cine" data-nomes="caos,o puxão,órbita,atrator.ia">
+<!-- SOLUÇÕES -->
+<section id="solucoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono reveal">01 <b>·</b> Soluções</div>
+      <h2 class="reveal d1">Quatro soluções. Uma mesma força organizando.</h2>
+      <p class="reveal d2">Escolha por onde começar. Cada uma é montada e cuidada pela gente.</p>
+    </div>
+    <div class="servicos">
+      <article class="serv destaque reveal">
+        <span class="selo">Carro-chefe</span>
+        <span class="num">01</span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
+        <h3>Atrator.IA</h3>
+        <p>Seu atendente com IA no WhatsApp. Atende, agenda, lembra e cobra por você, 24 horas.</p>
+        <ul><li>Atendimento 24h</li><li>Agenda</li><li>Lembretes</li><li>Pix</li></ul>
+        <div class="links"><a href="#atrator-ia">Saiba mais ↓</a><a class="zap-l" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Atrator.IA." target="_blank" rel="noopener">Falar sobre isso ↗</a></div>
+      </article>
+      <article class="serv reveal d1">
+        <span class="selo linha">Novo</span>
+        <span class="num">02</span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4.5-6 7 0 1.7 1.3 2.5 3 2.5 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.7 0 3-.8 3-2.5 0-2.5-3-7-6-7z"/></svg>
+        <h3>AtraVet</h3>
+        <p>Sistema de gestão para clínicas veterinárias: agenda, prontuário, receitas, financeiro e portal do tutor.</p>
+        <ul><li>Agenda</li><li>Prontuário</li><li>Portal do tutor</li><li>Hotelzinho</li></ul>
+        <div class="links"><a href="#atravet">Saiba mais ↓</a><a class="zap-l" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conhecer%20o%20AtraVet%20para%20a%20minha%20cl%C3%ADnica." target="_blank" rel="noopener">Falar sobre isso ↗</a></div>
+      </article>
+      <article class="serv reveal d2">
+        <span class="num">03</span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        <h3>Sistemas sob medida</h3>
+        <p>Quando planilha e caderno não dão mais conta, a gente cria o sistema do jeito da sua empresa.</p>
+        <ul><li>Painéis</li><li>Cadastros</li><li>Controle interno</li></ul>
+        <div class="links"><a href="#sistemas">Saiba mais ↓</a><a class="zap-l" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20um%20sistema%20sob%20medida." target="_blank" rel="noopener">Falar sobre isso ↗</a></div>
+      </article>
+      <article class="serv reveal d3">
+        <span class="num">04</span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <h3>Web</h3>
+        <p>Sites, landing pages e biolinks que levam o visitante direto para uma conversa com você.</p>
+        <ul><li>Sites</li><li>Landing pages</li><li>Biolinks</li></ul>
+        <div class="links"><a href="#web">Saiba mais ↓</a><a class="zap-l" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20sites%20e%20landing%20pages." target="_blank" rel="noopener">Falar sobre isso ↗</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ATRATOR.IA · CINEMATOGRÁFICO: caos → puxão → órbita → logo -->
+<section class="cine" id="atrator-ia" data-nomes="caos,o puxão,órbita,atrator.ia">
   <div class="cine-palco">
-    <canvas aria-hidden="true"></canvas>
+    <canvas role="img" aria-label="Balões de mensagem e pontos soltos são puxados para uma órbita e formam o símbolo da Atrator."></canvas>
 
     <div class="cena">
       <div class="mono">// 22:47 <b>·</b> o seu dia hoje</div>
@@ -453,21 +555,19 @@ main,footer{position:relative;z-index:1}
     <div class="cena">
       <div class="mono">// o puxão</div>
       <h2>A gente puxa tudo para <em>um lugar só.</em></h2>
+      <p class="lead">Mensagens, horários e cobranças saem do caderno e da memória e passam a morar no seu WhatsApp, organizados.</p>
     </div>
     <div class="cena">
       <div class="mono">// a órbita</div>
       <h2>Seu WhatsApp atende, agenda, lembra e <em>cobra por você.</em></h2>
+      <p class="lead">Cada etapa roda sozinha, todo dia, e passa para você quando precisa de uma pessoa.</p>
     </div>
     <div class="cena">
       <div class="mono">// nosso carro-chefe</div>
       <h2>Atrator.IA: seu atendente com IA <em>no WhatsApp.</em></h2>
       <p class="lead">No mesmo número que você já usa, pela API oficial da Meta. Pronto em 7 dias.</p>
       <div class="ctas">
-        <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20ver%20a%20Atrator.IA%20funcionando." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
-          Quero ver funcionando
-        </a>
-        <a class="btn btn-linha" href="#whatsapp">Ver na prática ↓</a>
+        <a class="btn btn-linha" href="#na-pratica">Ver na prática ↓</a>
       </div>
     </div>
 
@@ -483,7 +583,7 @@ main,footer{position:relative;z-index:1}
 <section id="dor">
   <div class="wrap">
     <div class="sec-head">
-      <div class="mono reveal">01 <b>·</b> O dia a dia</div>
+      <div class="mono reveal">02 <b>·</b> O dia a dia</div>
       <h2 class="reveal d1">Você faz tudo sozinho. O WhatsApp não espera.</h2>
       <p class="reveal d2">Cada mensagem sem resposta é um cliente que foi para o concorrente. E ninguém percebe até o fim do mês.</p>
     </div>
@@ -497,10 +597,10 @@ main,footer{position:relative;z-index:1}
 </section>
 
 <!-- CARRO-CHEFE -->
-<section id="whatsapp" style="padding-top:40px">
+<section id="na-pratica" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head">
-      <div class="mono reveal">02 <b>·</b> Nosso carro-chefe</div>
+      <div class="mono reveal">03 <b>·</b> Atrator.IA na prática</div>
       <h2 class="reveal d1">A Atrator.IA na prática.</h2>
       <span class="selo-api reveal d1"><i></i>API oficial da Meta · WhatsApp Business Platform</span>
       <p class="reveal d2">Não dorme e conversa com seus clientes como gente, no mesmo número que você já usa. Veja cada etapa funcionando.</p>
@@ -557,131 +657,160 @@ main,footer{position:relative;z-index:1}
   <div class="wrap">
     <div class="versus reveal" id="versusBox">
       <div class="versus-top">
-        <div><div class="mono">03 <b>·</b> Do caos ao sistema</div><h3 style="font-size:26px;margin-top:10px">Vire a chave e compare.</h3></div>
-        <div class="chave" id="chaveVs"><span class="pilula"></span><button class="on" data-l="antes">Sem Atrator</button><button data-l="depois">Com Atrator</button></div>
+        <div><div class="mono">// do caos ao sistema</div><h3 style="font-size:26px;margin-top:10px">Vire a chave e compare.</h3><p class="versus-nota">Sem Atrator, a rotina depende da sua memória. Com a Atrator.IA, ela roda sozinha no WhatsApp.</p></div>
+        <div class="chave" id="chaveVs" role="group" aria-label="Comparar sem e com Atrator"><span class="pilula"></span><button class="on" data-l="antes">Sem Atrator</button><button data-l="depois">Com Atrator</button></div>
       </div>
-      <div class="linhas" id="linhasVs"></div>
+      <div class="linhas" id="linhasVs">
+        <div class="linha-v"><span class="k">Mensagem às 22h</span><span class="v"><span class="ant">Fica para amanhã. O cliente fecha com outro.</span><span class="dep">Respondida na hora, com preço e horário livre.</span></span></div>
+        <div class="linha-v"><span class="k">Agenda</span><span class="v"><span class="ant">Caderno, print e memória.</span><span class="dep">Marcada sozinha, sem horário duplicado.</span></span></div>
+        <div class="linha-v"><span class="k">Faltas</span><span class="v"><span class="ant">Cliente esquece e o horário fica vazio.</span><span class="dep">Lembrete na véspera e confirmação automática.</span></span></div>
+        <div class="linha-v"><span class="k">Cobrança</span><span class="v"><span class="ant">Você lembra quando lembra.</span><span class="dep">Pix enviado na conversa, no momento certo.</span></span></div>
+        <div class="linha-v"><span class="k">Seu tempo</span><span class="v"><span class="ant">Preso no celular o dia inteiro.</span><span class="dep">Livre para atender quem está na sua frente.</span></span></div>
+      </div>
+    </div>
+    <div class="fecho reveal">
+      <p>Quer ver a Atrator.IA no seu negócio? A gente mostra numa conversa.</p>
+      <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Atrator.IA." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
+        Fale com a gente sobre a Atrator.IA
+      </a>
     </div>
   </div>
 </section>
 
-<!-- SERVIÇOS -->
-<section id="servicos">
+<!-- ATRAVET -->
+<section id="atravet">
   <div class="wrap">
     <div class="sec-head">
-      <div class="mono reveal">04 <b>·</b> Soluções</div>
-      <h2 class="reveal d1">Três jeitos de organizar sua empresa.</h2>
-      <p class="reveal d2">Começa pelo que mais dói. Depois a gente cresce junto.</p>
+      <div class="mono reveal">04 <b>·</b> AtraVet <b>·</b> novo</div>
+      <h2 class="reveal d1">Sua clínica organizada, do agendamento à receita.</h2>
+      <p class="reveal d2">O AtraVet é o sistema de gestão da Atrator para clínicas veterinárias, pronto e em uso. Serve para clínica, para quem atende em domicílio e para clínica com hotelzinho. A gente monta, traz seus dados e cuida.</p>
     </div>
-    <div class="servicos">
-      <article class="serv destaque reveal">
-        <span class="selo">Carro-chefe</span>
-        <span class="num">01</span>
-        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-        <h3>Automação e IA</h3>
-        <p>Com a Atrator.IA, atendimento, agenda, lembretes e cobrança rodam sozinhos no WhatsApp.</p>
-        <ul><li>Atrator.IA 24h</li><li>Agenda</li><li>Lembretes</li><li>Pix</li></ul>
-      </article>
-      <article class="serv reveal d1">
-        <span class="num">02</span>
-        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+    <div class="vet">
+      <div class="vet-grade">
+        <div class="vet-item reveal"><h3>Agenda</h3><p>Atendimentos do dia e dos próximos dias, confirmação pelo WhatsApp do tutor com mensagem pronta, marcação de Atendido e Faltou e os números do mês.</p></div>
+        <div class="vet-item reveal d1"><h3>Prontuário</h3><p>Consultas, vacinas com aviso de dose atrasada, exames, cirurgias, pesagens e anexos em PDF ou foto.</p></div>
+        <div class="vet-item reveal"><h3>Receitas e documentos</h3><p>Receita simples e de controle especial em PDF, receitas personalizadas para reaproveitar e ficha de consulta em PDF.</p></div>
+        <div class="vet-item reveal d1"><h3>Financeiro</h3><p>Tickets de atendimento, orçamentos, contas a pagar com repetição mensal e o lucro do período já descontando as despesas.</p></div>
+        <div class="vet-item forte reveal"><h3>Portal do tutor <span class="etq">diferencial</span></h3><p>O tutor acompanha pelo celular vacinas, exames, receitas e anexos do pet, coloca a foto dele e pede consulta. O pedido cai direto na agenda da clínica.</p></div>
+        <div class="vet-item reveal d1"><h3>Pré-cadastro por link</h3><p>A clínica manda um link e o tutor preenche os dados antes da visita.</p></div>
+        <div class="vet-item reveal"><h3>Hotelzinho <span class="etq linha">módulo opcional</span></h3><p>Mapa das acomodações, reservas sem conflito de período, checklist de entrada, check-in e check-out com cobrança automática das diárias e um diário com fotos que o tutor acompanha pelo portal.</p></div>
+        <div class="vet-item reveal d1"><h3>A cara da clínica</h3><p>A clínica escolhe cores, logo e nome. Tem modo claro e escuro.</p></div>
+        <div class="vet-item breve reveal"><h3>Pet shop <span class="etq linha">em breve</span></h3><p>Banho e tosa, vendas, estoque e caixa.</p></div>
+      </div>
+      <div class="vet-lado reveal d2">
+        <div class="celular vet-cel" role="img" aria-label="Ilustração do portal do tutor no celular: o pet Thor com vacinas, exames, receita e o botão Pedir consulta.">
+          <div class="tela" aria-hidden="true">
+            <div class="tela-top">
+              <div class="av pet-av">T</div>
+              <div><b>Thor</b><small>Portal do tutor · Leonardo</small></div>
+            </div>
+            <div class="portal">
+              <div class="p-bloco"><span class="mono">Vacinas</span>
+                <div class="p-linha"><span>V10</span><em class="ok">em dia</em></div>
+                <div class="p-linha"><span>Antirrábica</span><em class="alerta">dose atrasada</em></div>
+              </div>
+              <div class="p-bloco"><span class="mono">Histórico</span>
+                <div class="p-linha"><span>Hemograma</span><small>exame · PDF</small></div>
+                <div class="p-linha"><span>Receita</span><small>PDF</small></div>
+                <div class="p-linha"><span>Pesagem</span><small>12,4 kg</small></div>
+              </div>
+              <div class="p-btn">Pedir consulta</div>
+            </div>
+          </div>
+        </div>
+        <div class="exemplo">Ilustração · pet de teste, dados fictícios</div>
+      </div>
+    </div>
+
+    <!-- PRINTS REAIS DO ATRAVET: coloque os arquivos em site/assets/atravet/ com estes nomes. Enquanto não existirem, a galeria fica escondida. Nada de nome, CPF ou telefone de cliente real. -->
+    <div class="galeria">
+      <figure><img src="assets/atravet/login.webp" alt="Tela de login do AtraVet com fundo de galáxia" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Login</figcaption></figure>
+      <figure><img src="assets/atravet/painel.webp" alt="Painel do AtraVet com os números do mês" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Painel</figcaption></figure>
+      <figure><img src="assets/atravet/agenda.webp" alt="Agenda do AtraVet com os atendimentos do dia" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Agenda</figcaption></figure>
+      <figure><img src="assets/atravet/portal.webp" alt="Portal do tutor do AtraVet no celular" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>Portal do tutor</figcaption></figure>
+    </div>
+
+    <div class="vet-rodape reveal">
+      <p>Já usa outro sistema? A gente traz seus clientes, pets e histórico para o AtraVet.</p>
+      <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conhecer%20o%20AtraVet%20para%20a%20minha%20cl%C3%ADnica." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
+        Fale com a gente para conhecer o AtraVet
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMAS SOB MEDIDA E WEB -->
+<section id="sob-medida" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono reveal">05 <b>·</b> Sistemas sob medida e Web</div>
+      <h2 class="reveal d1">Quando o pronto não serve, a gente faz do seu jeito.</h2>
+    </div>
+    <div class="sob">
+      <article id="sistemas" class="reveal">
+        <span class="mono">03 · Sistemas sob medida</span>
         <h3>Sistemas sob medida</h3>
-        <p>Quando planilha e caderno não dão mais conta, a gente cria o app do seu jeito.</p>
-        <ul><li>Painéis</li><li>Cadastros</li><li>Controle interno</li></ul>
+        <p>App ou sistema feito do jeito da sua empresa, para quando planilha e caderno já não dão conta.</p>
+        <ul>
+          <li>Painéis com os números que você acompanha</li>
+          <li>Cadastros de clientes, pedidos ou o que a sua rotina pedir</li>
+          <li>Controle interno do seu processo, sem adaptar a rotina a um programa pronto</li>
+        </ul>
+        <a class="btn btn-linha" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20um%20sistema%20sob%20medida." target="_blank" rel="noopener">Fale com a gente sobre um sistema</a>
       </article>
-      <article class="serv reveal d2">
-        <span class="num">03</span>
-        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+      <article id="web" class="reveal d1">
+        <span class="mono">04 · Web</span>
         <h3>Web</h3>
-        <p>Sites e páginas que levam o visitante direto para uma conversa com você.</p>
-        <ul><li>Sites</li><li>Landing pages</li><li>Biolinks</li></ul>
+        <p>Sites, landing pages e biolinks que levam o visitante a uma conversa com você.</p>
+        <ul>
+          <li>Site da empresa, leve e pronto para o celular</li>
+          <li>Landing page para um serviço ou campanha</li>
+          <li>Biolink para o Instagram, com cada botão levando ao seu WhatsApp</li>
+        </ul>
+        <a class="btn btn-linha" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20sites%20e%20landing%20pages." target="_blank" rel="noopener">Fale com a gente sobre sites</a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- COMO FUNCIONA -->
-<section id="como">
+<!-- CASES: seção fora do ar de propósito. Publicar só com autorização registrada de cada cliente (Livianny, bot de clínica, AtraVet). Nunca criar depoimento fictício. -->
+
+<!-- COMO CONTRATAR -->
+<section id="como-contratar">
   <div class="wrap">
     <div class="sec-head">
-      <div class="mono reveal">05 <b>·</b> Como funciona</div>
-      <h2 class="reveal d1">Você conversa com a gente. A gente monta tudo.</h2>
+      <div class="mono reveal">06 <b>·</b> Como contratar</div>
+      <h2 class="reveal d1">Quatro passos, para qualquer solução.</h2>
+      <p class="reveal d2">Sem tabela de preço: cada proposta sai do tamanho da sua operação, com prazo e valor fechados antes de começar.</p>
     </div>
     <div class="passos" id="passos">
       <span class="prog" id="prog"></span>
-      <div class="passo"><span class="pt">01</span><h3>Conversa</h3><p>Uma chamada para entender sua rotina, seus serviços e suas dúvidas mais comuns.</p></div>
-      <div class="passo"><span class="pt">02</span><h3>Montagem</h3><p>A gente configura o atendente com o seu jeito de falar, seus preços e sua agenda.</p></div>
-      <div class="passo"><span class="pt">03</span><h3>No ar</h3><p>Em até 7 dias está respondendo seus clientes. Você testa antes de ligar.</p></div>
+      <div class="passo"><span class="pt">01</span><h3>Conversa</h3><p>A gente entende sua rotina e o que mais dói hoje.</p></div>
+      <div class="passo"><span class="pt">02</span><h3>Proposta sob medida</h3><p>Com prazo e valor fechados, sem surpresa depois.</p></div>
+      <div class="passo"><span class="pt">03</span><h3>Implantação</h3><p>A gente monta e testa com você. A Atrator.IA fica pronta em até 7 dias.</p></div>
       <div class="passo"><span class="pt">04</span><h3>A gente cuida</h3><p>Ajustes todo mês e gente de verdade para falar quando precisar.</p></div>
     </div>
     <div class="numeros">
-      <div class="numero reveal"><b data-conta="7">0</b><span>dias para entregar, contados do material completo</span></div>
-      <div class="numero reveal d1"><b data-conta="30">0</b><span>dias de garantia para corrigir qualquer falha</span></div>
-      <div class="numero reveal d2"><b data-conta="2">0</b><span>ajustes por mês incluídos na mensalidade</span></div>
+      <div class="numero reveal"><b data-conta="7">7</b><span>dias para a Atrator.IA ficar pronta, contados do material completo</span></div>
+      <div class="numero reveal d1"><b data-conta="30">30</b><span>dias de garantia para corrigir qualquer falha</span></div>
+      <div class="numero reveal d2"><b data-conta="2">2</b><span>ajustes por mês incluídos na mensalidade</span></div>
     </div>
-  </div>
-</section>
-
-<!-- PLANOS -->
-<section id="planos" style="padding-top:40px">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="mono reveal">06 <b>·</b> Planos</div>
-      <h2 class="reveal d1">Escolha o tamanho certo para a sua empresa.</h2>
-      <p class="reveal d2">Todos com a Atrator.IA, montados e cuidados pela gente. Você começa pelo que precisa e cresce quando quiser.</p>
-    </div>
-    <div class="planos">
-      <article class="plano reveal">
-        <h3>Essencial</h3>
-        <p class="para">Para quem atende sozinho</p>
-        <div class="preco"><small>a partir de</small><b>R$ 1.000</b></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atrator.IA atendendo 24h</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Agenda e lembretes</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cobrança por Pix</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 número de WhatsApp</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2 ajustes por mês</li>
-        </ul>
-        <a class="btn btn-linha" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20come%C3%A7ar%20com%20o%20plano%20Essencial%20da%20Atrator.IA." target="_blank" rel="noopener">Começar agora</a>
-      </article>
-      <article class="plano destaque reveal d1">
-        <span class="selo">Mais escolhido</span>
-        <h3>Profissional</h3>
-        <p class="para">Para equipes de 2 a 5 pessoas</p>
-        <div class="preco"><b>Sob consulta</b></div>
-        <ul>
-          <li class="base">Tudo do Essencial, mais:</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vários atendentes no mesmo número</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Painel com todas as conversas</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Funil de vendas</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mensagens de reengajamento</li>
-        </ul>
-        <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20plano%20Profissional%20da%20Atrator.IA." target="_blank" rel="noopener">Falar com a gente</a>
-      </article>
-      <article class="plano reveal d2">
-        <h3>Empresa</h3>
-        <p class="para">Para operações maiores</p>
-        <div class="preco"><b>Sob consulta</b></div>
-        <ul>
-          <li class="base">Tudo do Profissional, mais:</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vários números</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Integração com seus sistemas</li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atendimento prioritário</li>
-        </ul>
-        <a class="btn btn-linha" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20plano%20Empresa%20da%20Atrator.IA." target="_blank" rel="noopener">Falar com a gente</a>
-      </article>
-    </div>
-    <p class="planos-nota reveal">Pronto em 7 dias · 30 dias de garantia · Tarifas de conversa cobradas pela Meta à parte.</p>
+    <p class="nota reveal">Na Atrator.IA, as tarifas de conversa do WhatsApp são cobradas pela Meta à parte.</p>
   </div>
 </section>
 
 <!-- POR QUE ATRATOR -->
-<section id="nome">
+<section id="por-que-atrator">
   <div class="wrap nome">
-    <div class="palco reveal">
-      <span class="mono legenda" id="legOrb">estado: <b>caos</b></span>
-      <canvas id="orbita" aria-label="Pontos soltos que se organizam em uma órbita e depois em uma galáxia"></canvas>
-      <div class="chave" id="chaveOrb"><span class="pilula"></span><button class="on" data-l="caos">Caos</button><button data-l="atrator">Atrator</button><button data-l="galaxia">Galáxia</button></div>
+    <div class="reveal">
+      <div class="palco">
+        <span class="mono legenda" id="legOrb">estado: <b>caos</b></span>
+        <canvas id="orbita" role="img" aria-label="Pontos soltos que se organizam em uma órbita em volta do símbolo da Atrator e depois formam uma galáxia"></canvas>
+        <div class="chave" id="chaveOrb" role="group" aria-label="Ver o caos se organizar"><span class="pilula"></span><button class="on" data-l="caos">Caos</button><button data-l="atrator">Atrator</button><button data-l="galaxia">Galáxia</button></div>
+      </div>
+      <p class="mono palco-nota">Toque nos botões e veja pontos soltos (caos) encontrarem uma órbita (atrator) e formarem uma galáxia.</p>
     </div>
     <div class="txt">
       <div class="mono reveal">07 <b>·</b> Por que Atrator</div>
@@ -690,13 +819,13 @@ main,footer{position:relative;z-index:1}
       <p class="reveal d2">No universo também existe um: o Grande Atrator, uma região cuja gravidade puxa milhares de galáxias, inclusive a nossa Via Láctea. Ninguém consegue ver direito, porque ele fica escondido atrás da faixa da nossa própria galáxia.</p>
       <p class="reveal d3">É isso que a gente faz: puxa os clientes para o seu negócio e põe ordem no caos do dia a dia.</p>
       <p class="mut reveal d3">A Atrator nasceu na Paraíba e atende pequenas empresas de todo o Brasil, 100% remoto.</p>
-      <div class="citacao reveal d4">A gente monta e cuida. Rápido, com gente de verdade e sem sistema novo para você aprender.</div>
+      <div class="citacao reveal d4">A gente monta e cuida. Rápido e com gente de verdade do outro lado.</div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq">
+<section id="duvidas">
   <div class="wrap faq">
     <div class="sec-head" style="margin:0">
       <div class="mono reveal">08 <b>·</b> Dúvidas</div>
@@ -704,25 +833,28 @@ main,footer{position:relative;z-index:1}
       <p class="reveal d2">Ficou outra dúvida? Chama no WhatsApp e quem responde é uma pessoa.</p>
     </div>
     <div class="reveal d1">
-      <details open><summary>Eu não entendo de tecnologia. Vou conseguir usar?<i></i></summary><p>Vai. Não tem sistema novo para aprender: tudo continua no seu WhatsApp. A gente configura, testa com você e explica o básico numa conversa.</p></details>
+      <details open><summary>Eu não entendo de tecnologia. Vou conseguir usar?<i></i></summary><p>Vai. Na Atrator.IA tudo continua no seu WhatsApp, sem sistema novo para aprender. No AtraVet e nos sistemas sob medida, a gente monta, testa com você e explica o básico numa conversa.</p></details>
       <details><summary>E se der problema?<i></i></summary><p>Você fala com a gente direto, sem central de atendimento. Nos primeiros 30 dias qualquer falha é corrigida sem custo, e depois disso a mensalidade cobre ajustes todo mês.</p></details>
       <details><summary>Meu cliente prefere falar com gente.<i></i></summary><p>E vai continuar falando. A Atrator.IA resolve o repetitivo (preço, horário, endereço) e passa para você o que precisa de uma pessoa.</p></details>
       <details><summary>Meu número pode ser bloqueado?<i></i></summary><p>A Atrator.IA usa a API oficial da Meta, o caminho autorizado para empresas automatizarem o WhatsApp. Nada de aplicativo pirata ou gambiarra.</p></details>
-      <details><summary>É caro?<i></i></summary><p>O plano Essencial sai a partir de R$ 1.000. Profissional e Empresa dependem do tamanho da sua operação. Chama no WhatsApp que a gente monta uma proposta para o seu caso.</p></details>
-      <details><summary>Serve para o meu tipo de negócio?<i></i></summary><p>Funciona melhor para quem vive de horário marcado: clínicas, salões, estúdios e profissionais liberais. Se você atende pelo WhatsApp, provavelmente serve.</p></details>
+      <details><summary>É caro?<i></i></summary><p>Depende do tamanho da sua operação. A gente monta uma proposta para o seu caso, com prazo e valor fechados, sem compromisso.</p></details>
+      <details><summary>Serve para o meu tipo de negócio?<i></i></summary><p>A Atrator.IA funciona melhor para quem vive de horário marcado: clínicas, salões, estúdios e profissionais liberais. Se você atende pelo WhatsApp, provavelmente serve.</p></details>
+      <details><summary>Já uso outro sistema na clínica. Perco meus dados?<i></i></summary><p>Não. A gente traz os seus clientes, pets e histórico para o AtraVet.</p></details>
+      <details><summary>Atendo em domicílio, sem clínica. O AtraVet serve?<i></i></summary><p>Serve. O AtraVet nasceu com uma veterinária de atendimento domiciliar.</p></details>
+      <details><summary>O tutor precisa baixar aplicativo?<i></i></summary><p>Não. O portal do tutor abre no navegador do celular, com um link que a clínica manda pelo WhatsApp.</p></details>
     </div>
   </div>
 </section>
 
 <!-- CTA FINAL -->
-<section class="final" style="position:relative">
+<section class="final" id="proximo-passo" style="position:relative">
   <canvas id="estrelas" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="mono reveal">// próximo passo</div>
     <h2 class="reveal d1">Uma força que você não vê, mas que <em>põe tudo no lugar.</em></h2>
-    <p class="reveal d2">É isso que a Atrator faz no seu negócio. Pronto em 7 dias, com gente de verdade cuidando. A primeira conversa é sem compromisso.</p>
+    <p class="reveal d2">É isso que a Atrator faz no seu negócio. A primeira conversa é sem compromisso, e quem responde é uma pessoa.</p>
     <div class="ctas reveal d3">
-      <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Quero%20organizar%20meu%20atendimento%20no%20WhatsApp." target="_blank" rel="noopener">
+      <a class="btn btn-sinal" href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atrator." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3z"/></svg>
         Chamar no WhatsApp
       </a>
@@ -741,11 +873,11 @@ main,footer{position:relative;z-index:1}
         <p class="mut" style="max-width:300px">Automação com IA e software sob medida que organizam o dia a dia de pequenas empresas.</p>
         <div class="tag">// complexidade encontra direção</div>
       </div>
-      <div><h4>Soluções</h4><a href="#whatsapp">Atrator.IA</a><a href="#servicos">Sistemas sob medida</a><a href="#servicos">Sites</a></div>
-      <div><h4>Empresa</h4><a href="#nome">Sobre</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></div>
-      <div><h4>Contato</h4><a href="https://wa.me/5583920037703" target="_blank" rel="noopener">+55 83 92003-7703</a><a href="mailto:contato@atrator.tech">contato@atrator.tech</a><a href="https://instagram.com/atrator.tech" target="_blank" rel="noopener">@atrator.tech</a><p class="mut">Paraíba, Brasil</p></div>
+      <div><h4>Soluções</h4><a href="#atrator-ia">Atrator.IA</a><a href="#atravet">AtraVet</a><a href="#sistemas">Sistemas sob medida</a><a href="#web">Web</a></div>
+      <div><h4>Empresa</h4><a href="#sobre">Sobre</a><a href="#como-contratar">Como contratar</a><a href="#por-que-atrator">Por que Atrator</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Política de privacidade</a></div>
+      <div><h4>Contato</h4><a href="https://wa.me/5583920037703?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atrator." target="_blank" rel="noopener">+55 83 92003-7703</a><a href="mailto:contato@atrator.tech">contato@atrator.tech</a><a href="https://instagram.com/atrator.tech" target="_blank" rel="noopener">@atrator.tech</a><p class="mut">João Pessoa (PB) · 100% remoto, atende todo o Brasil</p></div>
     </div>
-    <div class="copy"><span>© 2026 Atrator. Todos os direitos reservados.</span><span>Feito na Paraíba.</span></div>
+    <div class="copy"><span>© 2026 Atrator. Todos os direitos reservados.</span><a href="privacidade.html">Política de privacidade</a></div>
   </div>
 </footer>
 
@@ -757,6 +889,15 @@ const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- nav sólida ---------- */
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+
+/* ---------- menu do celular ---------- */
+(function(){
+  const bt = document.getElementById('menuBtn');
+  const poe = abre => { nav.classList.toggle('aberto', abre); bt.setAttribute('aria-expanded', abre); bt.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu'); };
+  bt.addEventListener('click', () => poe(!nav.classList.contains('aberto')));
+  document.querySelectorAll('#menuMob a').forEach(a => a.addEventListener('click', () => poe(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') poe(false); });
+})();
 
 /* ---------- revelar ao rolar ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.15});
@@ -809,19 +950,18 @@ function cinema(sec, cena){
   requestAnimationFrame(quadro);
 }
 
-/* ---------- ABERTURA: estrelas → puxão → as 3 órbitas da Atrator ---------- */
+/* ---------- ABERTURA: estrelas → puxão → as 4 órbitas da Atrator ---------- */
 cinema(document.getElementById('sobre'), (() => {
   const rnd = semeado(5), P = [];
-  const aneis = [{r:.42, v:.55, nome:'01 · Automação e IA'}, {r:.7, v:.36, nome:'02 · Sistemas sob medida'}, {r:1, v:.24, nome:'03 · Web'}];
-  let cx, cy, R, focoAnt = -2;
-  const cenaLinhas = document.querySelector('#sobre .linhas3').closest('.cena'), itens = [...cenaLinhas.querySelectorAll('.linhas3 li')];
+  const aneis = [{r:.34, v:.6, nome:'01 · Atrator.IA'}, {r:.56, v:.44, nome:'02 · AtraVet'}, {r:.78, v:.32, nome:'03 · Sistemas sob medida'}, {r:1, v:.24, nome:'04 · Web'}];
+  let cx, cy, R;
   return {
     init(st){
       const N = st.mob ? 700 : 1500;
       for (let i = 0; i < N; i++){
         const m = i % 10;
         P.push({ e:[rnd(), rnd()], z:.25 + rnd()*.75, tw:rnd()*6.28, verde:rnd() < .07,
-          anel: m < 2 ? 0 : m < 5 ? 1 : m < 8 ? 2 : -1, a:rnd()*6.28, d:(rnd()-.5)*(st.mob ? 10 : 16) });
+          anel: m < 2 ? 0 : m < 4 ? 1 : m < 6 ? 2 : m < 8 ? 3 : -1, a:rnd()*6.28, d:(rnd()-.5)*(st.mob ? 8 : 14) });
       }
     },
     tam(st){
@@ -831,8 +971,7 @@ cinema(document.getElementById('sobre'), (() => {
     quadro(st, p, tm){
       const {g, W, H} = st;
       const e1 = suave((p-.14)/.28), e2 = suave((p-.43)/.2), e3 = suave((p-.72)/.2);
-      const foco = p >= .47 && p < .72 ? Math.min(2, Math.floor((p-.47)/.25*3)) : -1;
-      if (foco !== focoAnt){ focoAnt = foco; itens.forEach((li, k) => li.classList.toggle('ativo', k === foco)); cenaLinhas.classList.toggle('foco', foco >= 0); }
+      const foco = p >= .47 && p < .72 ? Math.min(3, Math.floor((p-.47)/.25*4)) : -1;
       g.fillStyle = '#0B0C0E'; g.fillRect(0, 0, W, H);
       const diag = Math.hypot(W, H)*.6;
 
@@ -872,14 +1011,18 @@ cinema(document.getElementById('sobre'), (() => {
       if (e2 > .05){
         g.font = '500 ' + (st.mob ? 10 : 12) + 'px "JetBrains Mono", monospace';
         aneis.forEach((A, k) => {
-          const aa = tm*A.v*.3 + k*2.2 + 2.4, rx = R*A.r, ry = rx*.32;
+          // cada ponto fica perto da ponta direita da sua órbita; só a órbita em foco mostra o nome (sem sobrepor)
+          const aa = -.35 + k*.18 + Math.sin(tm*.35 + k)*.2, rx = R*A.r, ry = rx*.32;
           const x = Math.cos(aa)*rx, y = Math.sin(aa)*ry, px = cx + x*cR - y*sR, py = cy + x*sR + y*cR;
           g.globalAlpha = e2*(1 - .35*e3)*(foco < 0 || foco === k ? 1 : .35);
-          g.fillStyle = k === 0 ? '#BEF264' : '#F2F3EE';
-          g.beginPath(); g.arc(px, py, k === 0 ? 5 : 3.5, 0, 6.28); g.fill();
-          g.fillStyle = k === 0 || foco === k ? '#BEF264' : '#8A8F98';
-          const dir = px > cx; g.textAlign = dir ? 'right' : 'left';
-          g.fillText(A.nome.toUpperCase(), px + (dir ? -12 : 12), py - 10); g.textAlign = 'left';
+          g.fillStyle = k === 0 || foco === k ? '#BEF264' : '#F2F3EE';
+          g.beginPath(); g.arc(px, py, foco === k ? 5 : 3.5, 0, 6.28); g.fill();
+          if (foco === k){
+            g.fillStyle = '#BEF264';
+            g.textAlign = st.mob ? 'right' : 'left';
+            g.fillText(A.nome.toUpperCase(), px + (st.mob ? -12 : 14), py - 12);
+            g.textAlign = 'left';
+          }
           g.globalAlpha = 1;
         });
       }
@@ -888,7 +1031,7 @@ cinema(document.getElementById('sobre'), (() => {
 })());
 
 /* ---------- PRODUTO: caos → puxão → órbita → logo, guiado pela rolagem ---------- */
-cinema(document.getElementById('cine'), (() => {
+cinema(document.getElementById('atrator-ia'), (() => {
   const rnd = semeado(11), P = [];
   // elipse do logo (mesma do simbolo.svg: centro 50,63 · raios 38 e 11 · -14°), em unidades do logo (0 a 100)
   const elipse = (a, d=0) => { const x = (38+d)*Math.cos(a), y = (11+d*.3)*Math.sin(a); return [50+x*cR-y*sR, 63+x*sR+y*cR]; };
@@ -1010,7 +1153,7 @@ cinema(document.getElementById('cine'), (() => {
     let ativo = secs[0][0];
     secs.forEach(([a, s]) => { if (s && s.getBoundingClientRect().top < innerHeight*.45) ativo = a; });
     secs.forEach(([a]) => a.classList.toggle('on', a === ativo));
-    const h2 = ativo.getAttribute('href'); mapa.classList.toggle('vis', h2 !== '#sobre' && h2 !== '#cine');
+    const h2 = ativo.getAttribute('href'); mapa.classList.toggle('vis', h2 !== '#sobre' && h2 !== '#atrator-ia');
   }
   addEventListener('scroll', atual, {passive:true}); atual();
 })();
@@ -1107,7 +1250,7 @@ ioChat.observe(document.querySelector('.celular'));
 /* ---------- chaves (toggle) ---------- */
 function chave(el, onChange){
   const pil = el.querySelector('.pilula'), bts = el.querySelectorAll('button');
-  function poe(i){ bts.forEach((b,k)=>b.classList.toggle('on',k===i)); pil.style.left = bts[i].offsetLeft+'px'; pil.style.width = bts[i].offsetWidth+'px'; el.classList.toggle('depois', i>0); onChange(i); }
+  function poe(i){ bts.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed', k===i); }); pil.style.left = bts[i].offsetLeft+'px'; pil.style.width = bts[i].offsetWidth+'px'; el.classList.toggle('depois', i>0); onChange(i); }
   bts.forEach((b,i)=>b.addEventListener('click',()=>poe(i)));
   addEventListener('resize',()=>poe([...bts].findIndex(b=>b.classList.contains('on'))));
   requestAnimationFrame(()=>poe(0));
@@ -1115,22 +1258,16 @@ function chave(el, onChange){
 }
 
 /* ---------- antes x depois ---------- */
-const vs = [
-  ['Mensagem às 22h','Fica para amanhã. O cliente fecha com outro.','Respondida na hora, com preço e horário livre.'],
-  ['Agenda','Caderno, print e memória.','Marcada sozinha, sem horário duplicado.'],
-  ['Faltas','Cliente esquece e o horário fica vazio.','Lembrete na véspera e confirmação automática.'],
-  ['Cobrança','Você lembra quando lembra.','Pix enviado na conversa, no momento certo.'],
-  ['Seu tempo','Preso no celular o dia inteiro.','Livre para atender quem está na sua frente.']
-];
+/* os textos de antes e depois já estão no HTML; aqui só troca qual aparece */
 const linhasVs = document.getElementById('linhasVs'), vsBox = document.getElementById('versusBox');
-linhasVs.innerHTML = vs.map(l => '<div class="linha-v"><span class="k">'+l[0]+'</span><span class="v">'+l[1]+'</span></div>').join('');
+let vsAnt = 0;
 chave(document.getElementById('chaveVs'), i => {
-  vsBox.classList.toggle('depois', i===1);
-  linhasVs.querySelectorAll('.v').forEach((v,k) => { v.classList.add('troca'); setTimeout(()=>{ v.textContent = vs[k][i+1]; v.classList.remove('troca'); }, 220 + k*60); });
+  if (i === vsAnt) return; vsAnt = i;
+  linhasVs.querySelectorAll('.v').forEach((v,k) => { v.classList.add('troca'); setTimeout(()=>{ vsBox.classList.toggle('depois', i===1); v.classList.remove('troca'); }, 220 + k*60); });
 });
 
-/* ---------- serviços: borda que segue o mouse ---------- */
-document.querySelectorAll('.serv,.plano').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX-r.left)+'px'); c.style.setProperty('--y', (e.clientY-r.top)+'px'); }));
+/* ---------- soluções: borda que segue o mouse ---------- */
+document.querySelectorAll('.serv').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX-r.left)+'px'); c.style.setProperty('--y', (e.clientY-r.top)+'px'); }));
 
 /* ---------- passos e contadores ---------- */
 (function(){ // passos acendem conforme a rolagem
